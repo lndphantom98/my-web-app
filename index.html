@@ -1,0 +1,2097 @@
+<!doctype html>
+<html lang="vi" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loki_Money — Quản lý tài chính cá nhân &amp; tiền mặt (Ngoại tuyến)</title>
+  <style>
+    :root, [data-mode="light"] {
+      color-scheme: light;
+      --bg-canvas: #eef2f7; --bg-surface: #fbfcfe; --bg-subtle: #e4eaf2; --bg-hover: #d8e1ed;
+      --border-color: #d0d9e6; --border-strong: #9fb0c7; --text-primary: #0f172a; --text-secondary: #2c3b50; --text-muted: #52627a;
+      --accent: #1d4ed8; --accent-hover: #1e40af; --accent-text: #ffffff; --accent-soft: #dbeafe; --accent-soft-text: #1e3a8a;
+      --positive: #15803d; --positive-soft: #e6f6ec; --warning: #b45309; --warning-soft: #fef3c7; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --card-radius: 10px; --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); --row-py: 8px;
+    }
+    [data-mode="dark"] {
+      color-scheme: dark;
+      --bg-canvas: #0d1321; --bg-surface: #141d2f; --bg-subtle: #1c273e; --bg-hover: #25334f;
+      --border-color: #26344e; --border-strong: #3b4f74; --text-primary: #eef2f7; --text-secondary: #cbd5e1; --text-muted: #93a5be;
+      --accent: #3b82f6; --accent-hover: #2563eb; --accent-text: #ffffff; --accent-soft: rgba(59, 130, 246, 0.22); --accent-soft-text: #bfdbfe;
+      --positive: #4ade80; --positive-soft: rgba(22, 163, 74, 0.16); --warning: #fbbf24; --warning-soft: rgba(217, 119, 6, 0.18); --danger: #f87171; --danger-soft: rgba(220, 38, 38, 0.18);
+      --card-radius: 10px; --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); --row-py: 8px;
+    }
+    [data-mode="vibe"] {
+      color-scheme: dark;
+      --bg-canvas: #071513; --bg-surface: #0e221e; --bg-subtle: #15312c; --bg-hover: #1d4039;
+      --border-color: #224a42; --border-strong: #346b60; --text-primary: #edf9f2; --text-secondary: #c5e6d8; --text-muted: #91bfb2;
+      --accent: #e5940c; --accent-hover: #ca7f07; --accent-text: #071513; --accent-soft: rgba(229, 148, 12, 0.22); --accent-soft-text: #fde68a;
+      --positive: #34d399; --positive-soft: rgba(16, 185, 129, 0.18); --warning: #fbbf24; --warning-soft: rgba(245, 158, 11, 0.18); --danger: #fb7185; --danger-soft: rgba(244, 63, 94, 0.18);
+      --card-radius: 10px; --card-shadow: 0 3px 12px rgba(0, 0, 0, 0.35); --row-py: 8px;
+    }
+    [data-mode="ledger"] {
+      color-scheme: light;
+      --bg-canvas: #eeeeea; --bg-surface: #fafaf7; --bg-subtle: #e5e5df; --bg-hover: #d9d9d2;
+      --border-color: #cfcfc8; --border-strong: #9c9c94; --text-primary: #141413; --text-secondary: #2e2e2c; --text-muted: #565652;
+      --accent: #1f2937; --accent-hover: #111827; --accent-text: #ffffff; --accent-soft: #dfe3e8; --accent-soft-text: #111827;
+      --positive: #15803d; --positive-soft: #e7f5ec; --warning: #a16207; --warning-soft: #fef3c7; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --card-radius: 4px; --card-shadow: none; --row-py: 6px;
+    }
+    [data-mode="fruit_apple"] {
+      color-scheme: light;
+      --bg-canvas: #f7efef; --bg-surface: #fdfbfb; --bg-subtle: #efe1e1; --bg-hover: #e6d1d1;
+      --border-color: #dfc1c1; --border-strong: #c49494; --text-primary: #211111; --text-secondary: #4a2626; --text-muted: #724646;
+      --accent: #be2626; --accent-hover: #9f1d1d; --accent-text: #ffffff; --accent-soft: #f6dada; --accent-soft-text: #991b1b;
+      --positive: #15803d; --positive-soft: #e6f6ec; --warning: #b45309; --warning-soft: #fef3c7; --danger: #991b1b; --danger-soft: #fad4d4;
+      --card-radius: 10px; --card-shadow: 0 1px 3px rgba(190, 38, 38, 0.06); --row-py: 8px;
+    }
+    [data-mode="fruit_orange"] {
+      color-scheme: light;
+      --bg-canvas: #f7f1ea; --bg-surface: #fdfbf8; --bg-subtle: #efe4d7; --bg-hover: #e6d5c1;
+      --border-color: #dec4a8; --border-strong: #c29b74; --text-primary: #21140b; --text-secondary: #4a2c14; --text-muted: #784f2b;
+      --accent: #c84b0c; --accent-hover: #a73d08; --accent-text: #ffffff; --accent-soft: #f7dfcf; --accent-soft-text: #9a3412;
+      --positive: #15803d; --positive-soft: #e6f6ec; --warning: #a16207; --warning-soft: #fef3c7; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --card-radius: 10px; --card-shadow: 0 1px 3px rgba(200, 75, 12, 0.06); --row-py: 8px;
+    }
+    [data-mode="fruit_lemon"] {
+      color-scheme: light;
+      --bg-canvas: #f5f3e7; --bg-surface: #fcfbf5; --bg-subtle: #ebe6cd; --bg-hover: #e0d9b5;
+      --border-color: #d6cc9e; --border-strong: #b0a15e; --text-primary: #211c08; --text-secondary: #42380f; --text-muted: #6e5f20;
+      --accent: #9a6700; --accent-hover: #7d5300; --accent-text: #ffffff; --accent-soft: #efe7be; --accent-soft-text: #714b00;
+      --positive: #15803d; --positive-soft: #e6f6ec; --warning: #b45309; --warning-soft: #fde68a; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --card-radius: 10px; --card-shadow: 0 1px 3px rgba(154, 103, 0, 0.06); --row-py: 8px;
+    }
+    [data-mode="fruit_kiwi"] {
+      color-scheme: light;
+      --bg-canvas: #edf5ef; --bg-surface: #fafdfb; --bg-subtle: #dfece2; --bg-hover: #cfe2d4;
+      --border-color: #b7d3be; --border-strong: #7eb08b; --text-primary: #0f1f14; --text-secondary: #1e4228; --text-muted: #456b50;
+      --accent: #15803d; --accent-hover: #166534; --accent-text: #ffffff; --accent-soft: #d5eedc; --accent-soft-text: #14532d;
+      --positive: #15803d; --positive-soft: #d5eedc; --warning: #b45309; --warning-soft: #fef3c7; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --card-radius: 10px; --card-shadow: 0 1px 3px rgba(21, 128, 61, 0.06); --row-py: 8px;
+    }
+    [data-mode="fruit_grape"] {
+      color-scheme: light;
+      --bg-canvas: #f2eef8; --bg-surface: #fcfbfe; --bg-subtle: #e7dff3; --bg-hover: #d8cce9;
+      --border-color: #cabae2; --border-strong: #a08ac7; --text-primary: #1a102b; --text-secondary: #3b245e; --text-muted: #624787;
+      --accent: #6d28d9; --accent-hover: #5b21b6; --accent-text: #ffffff; --accent-soft: #e6dcf8; --accent-soft-text: #4c1d95;
+      --positive: #15803d; --positive-soft: #e6f6ec; --warning: #b45309; --warning-soft: #fef3c7; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --card-radius: 10px; --card-shadow: 0 1px 3px rgba(109, 40, 217, 0.06); --row-py: 8px;
+    }
+    [data-mode="fruit_blueberry"] {
+      color-scheme: light;
+      --bg-canvas: #ebf1fa; --bg-surface: #fafcff; --bg-subtle: #dde6f5; --bg-hover: #cddaf0;
+      --border-color: #b7c9e6; --border-strong: #82a0cf; --text-primary: #0f172a; --text-secondary: #1e3a5f; --text-muted: #45628a;
+      --accent: #1d4ed8; --accent-hover: #1e40af; --accent-text: #ffffff; --accent-soft: #d7e5fb; --accent-soft-text: #1e3a8a;
+      --positive: #15803d; --positive-soft: #e6f6ec; --warning: #b45309; --warning-soft: #fef3c7; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --card-radius: 10px; --card-shadow: 0 1px 3px rgba(29, 78, 216, 0.06); --row-py: 8px;
+    }
+    [data-mode="season_spring"] {
+      color-scheme: light;
+      --bg-canvas: #f7eef3; --bg-surface: #fdfafb; --bg-subtle: #efdfe7; --bg-hover: #e5ceda;
+      --border-color: #dab8c9; --border-strong: #bd88a3; --text-primary: #26101c; --text-secondary: #54223d; --text-muted: #7a4160;
+      --accent: #be185d; --accent-hover: #9d174d; --accent-text: #ffffff; --accent-soft: #f6d8e6; --accent-soft-text: #831843;
+      --positive: #15803d; --positive-soft: #e6f6ec; --warning: #b45309; --warning-soft: #fef3c7; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --card-radius: 10px; --card-shadow: 0 2px 5px rgba(190, 24, 93, 0.06); --row-py: 8px;
+    }
+    [data-mode="season_summer"] {
+      color-scheme: light;
+      --bg-canvas: #ebf4fa; --bg-surface: #fafdff; --bg-subtle: #dcebf5; --bg-hover: #cce2f0;
+      --border-color: #b4d2e6; --border-strong: #79afd2; --text-primary: #0c1d2b; --text-secondary: #1b3f5c; --text-muted: #456b8a;
+      --accent: #0369a1; --accent-hover: #075985; --accent-text: #ffffff; --accent-soft: #d5eaf8; --accent-soft-text: #0c4a6e;
+      --positive: #15803d; --positive-soft: #e6f6ec; --warning: #b45309; --warning-soft: #fef3c7; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --card-radius: 10px; --card-shadow: 0 2px 5px rgba(3, 105, 161, 0.06); --row-py: 8px;
+    }
+    [data-mode="season_autumn"] {
+      color-scheme: light;
+      --bg-canvas: #f5efe6; --bg-surface: #fcf9f4; --bg-subtle: #ece0cf; --bg-hover: #e1cfba;
+      --border-color: #d6bd9e; --border-strong: #b89163; --text-primary: #26160a; --text-secondary: #543318; --text-muted: #784f2c;
+      --accent: #a14b0c; --accent-hover: #833c09; --accent-text: #ffffff; --accent-soft: #f3dfc6; --accent-soft-text: #78350f;
+      --positive: #15803d; --positive-soft: #e6f6ec; --warning: #b45309; --warning-soft: #fde68a; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --card-radius: 10px; --card-shadow: 0 2px 5px rgba(161, 75, 12, 0.06); --row-py: 8px;
+    }
+    [data-mode="season_winter"] {
+      color-scheme: dark;
+      --bg-canvas: #0d1826; --bg-surface: #142437; --bg-subtle: #1c314a; --bg-hover: #243f5e;
+      --border-color: #274363; --border-strong: #3d628c; --text-primary: #ebf6fc; --text-secondary: #bae6fd; --text-muted: #8fb4d4;
+      --accent: #38b6ec; --accent-hover: #149ed8; --accent-text: #072238; --accent-soft: rgba(56, 182, 236, 0.2); --accent-soft-text: #bae6fd;
+      --positive: #4ade80; --positive-soft: rgba(74, 222, 128, 0.16); --warning: #fbbf24; --warning-soft: rgba(251, 191, 36, 0.16); --danger: #f87171; --danger-soft: rgba(248, 113, 113, 0.18);
+      --card-radius: 10px; --card-shadow: 0 3px 12px rgba(0, 0, 0, 0.35); --row-py: 8px;
+    }
+    [data-mode="season_midautumn"] {
+      color-scheme: dark;
+      --bg-canvas: #141226; --bg-surface: #1d1a38; --bg-subtle: #27234b; --bg-hover: #322d5e;
+      --border-color: #363166; --border-strong: #514a94; --text-primary: #faf6e6; --text-secondary: #f6e099; --text-muted: #b5aedb;
+      --accent: #e59a0f; --accent-hover: #c9830a; --accent-text: #141226; --accent-soft: rgba(229, 154, 15, 0.22); --accent-soft-text: #fde68a;
+      --positive: #34d399; --positive-soft: rgba(52, 211, 153, 0.16); --warning: #fbbf24; --warning-soft: rgba(251, 191, 36, 0.16); --danger: #fb7185; --danger-soft: rgba(251, 113, 133, 0.18);
+      --card-radius: 10px; --card-shadow: 0 3px 14px rgba(0, 0, 0, 0.4); --row-py: 8px;
+    }
+    [data-mode="season_tet"] {
+      color-scheme: dark;
+      --bg-canvas: #220a0d; --bg-surface: #301014; --bg-subtle: #42171c; --bg-hover: #541f25;
+      --border-color: #5e2329; --border-strong: #8c373f; --text-primary: #fdf5e4; --text-secondary: #f7dc9c; --text-muted: #dba9ad;
+      --accent: #e5ac12; --accent-hover: #ca950c; --accent-text: #220a0d; --accent-soft: rgba(229, 172, 18, 0.22); --accent-soft-text: #fde68a;
+      --positive: #4ade80; --positive-soft: rgba(74, 222, 128, 0.16); --warning: #fbbf24; --warning-soft: rgba(251, 191, 36, 0.16); --danger: #fda4af; --danger-soft: rgba(244, 63, 94, 0.2);
+      --card-radius: 10px; --card-shadow: 0 3px 14px rgba(0, 0, 0, 0.42); --row-py: 8px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    .brand-title, .page-title, h1, h2 {
+      font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+    }
+    .font-num {
+      font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums lining-nums;
+      letter-spacing: 0;
+    }
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    header.topbar {
+      position: relative;
+      z-index: 30;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-strong);
+    }
+    @media (min-width: 641px) {
+      header.topbar {
+        position: sticky;
+        top: 0;
+      }
+    }
+    .topbar-row-1 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+    }
+    .brand-block {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: stretch;
+      width: fit-content;
+      max-width: 100%;
+      flex-shrink: 0;
+      gap: 4px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+    .brand-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+      font-size: 13px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      line-height: 1.4;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+    }
+    [data-mode="ledger"] .brand-sub { display: none; }
+    .topbar-right {
+      margin-left: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .topbar-row-2 {
+      display: flex;
+      align-items: flex-end;
+      padding-top: 4px;
+    }
+    nav.nav-tabs {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      overflow-x: auto;
+      width: 100%;
+    }
+    .nav-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      color: var(--text-secondary);
+      opacity: 0.82;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 140ms ease;
+      font-family: inherit;
+    }
+    .nav-btn:hover { background: var(--bg-hover); color: var(--text-primary); opacity: 1; }
+    .nav-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      opacity: 1;
+      font-weight: 700;
+      box-shadow: 0 -1px 6px rgba(0, 0, 0, 0.12);
+    }
+    @media (max-width: 640px) {
+      .brand-block { width: 100%; }
+      .topbar-right { width: 100%; margin-left: 0; align-items: stretch; }
+      .toolbar-row-mode { flex-wrap: nowrap; width: 100%; }
+      .toolbar-row-mode select#mode-select { flex: 1; min-width: 0 !important; }
+      .toolbar-row-io { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+      .toolbar-row-io button { width: 100%; justify-content: center; }
+      nav.nav-tabs {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding-bottom: 10px;
+      }
+      .nav-btn {
+        width: 100%;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 8px 12px;
+        text-align: center;
+      }
+      .nav-btn.active {
+        border-bottom: 3px solid var(--accent-hover);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+      }
+    }
+    .data-links { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+    .link-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+      padding: 4px 6px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .link-btn:hover { text-decoration: underline; }
+    .link-btn.danger { color: var(--danger); }
+    .link-btn.accent { color: var(--accent); font-weight: 600; }
+
+    main.main-content {
+      flex: 1;
+      padding: 14px 0 28px;
+      position: relative;
+      z-index: 10;
+    }
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--card-radius);
+      box-shadow: var(--card-shadow);
+    }
+    .card-pad { padding: 14px; }
+    .sheet {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--card-radius);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .sheet-header {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sheet-kpis-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .sheet-kpis-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .sheet-kpi-cell {
+      padding: 12px 14px;
+      border-right: 1px solid var(--border-color);
+    }
+    .sheet-kpi-cell:last-child { border-right: none; }
+    @media (max-width: 1024px) {
+      .sheet-kpis-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sheet-kpis-4 .sheet-kpi-cell { border-bottom: 1px solid var(--border-color); }
+      .sheet-kpis-4 .sheet-kpi-cell:nth-child(2n) { border-right: none; }
+      .sheet-kpis-4 .sheet-kpi-cell:nth-last-child(-n+2) { border-bottom: none; }
+    }
+    @media (max-width: 640px) {
+      .sheet-kpis-4, .sheet-kpis-3 { grid-template-columns: 1fr; }
+      .sheet-kpi-cell { border-right: none !important; border-bottom: 1px solid var(--border-color); }
+      .sheet-kpi-cell:last-child { border-bottom: none; }
+    }
+
+    .input, select.input {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
+    }
+    [data-mode="ledger"] .input { border-radius: 4px; padding: 5px 8px; }
+    .input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .btn-secondary:hover { background: var(--bg-hover); }
+    [data-mode="ledger"] .btn-primary,
+    [data-mode="ledger"] .btn-secondary { border-radius: 4px; padding: 5px 10px; }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    .page-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 4px 0 0;
+    }
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .split-12 {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    .col-7 { grid-column: span 7; }
+    .col-5 { grid-column: span 5; }
+    .col-12 { grid-column: span 12; }
+
+    @media (max-width: 1024px) {
+      .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .col-7, .col-5 { grid-column: span 12; }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid-4, .kpi-grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .kpi-label { font-size: 12px; font-weight: 500; color: var(--text-muted); }
+    .kpi-val { font-size: 22px; font-weight: 700; margin-top: 6px; }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+
+    .section-divider > div {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .section-divider > div:last-child { border-bottom: none; }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 3px;
+    }
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: all 140ms ease;
+    }
+    .seg-btn:hover { background: var(--bg-subtle); }
+    .seg-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+    }
+    @media (max-width: 640px) {
+      .segmented { width: 100%; }
+      .seg-btn { flex: 1 1 auto; text-align: center; }
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table.ledger-table th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      text-align: left;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border-strong);
+      border-right: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+    table.ledger-table th:last-child { border-right: none; }
+    table.ledger-table td {
+      padding: var(--row-py) 12px;
+      border-bottom: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      font-size: 13.5px;
+      vertical-align: middle;
+    }
+    table.ledger-table td:last-child { border-right: none; }
+    table.ledger-table tbody tr:last-child td { border-bottom: none; }
+    table.ledger-table tbody tr:hover { background: var(--bg-subtle); }
+    .text-right { text-align: right !important; }
+    .pos { color: var(--positive); }
+    .warn { color: var(--warning); }
+    .neg { color: var(--danger); }
+    .muted { color: var(--text-muted); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .fg-2 { grid-column: span 2; }
+    .fg-3 { grid-column: span 3; }
+    .fg-4 { grid-column: span 4; }
+    .fg-5 { grid-column: span 5; }
+    .fg-6 { grid-column: span 6; }
+    .fg-7 { grid-column: span 7; }
+    .fg-9 { grid-column: span 9; }
+    @media (max-width: 900px) {
+      .fg-2, .fg-3, .fg-4, .fg-5, .fg-6, .fg-7, .fg-9 { grid-column: span 12; }
+    }
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .full-w { width: 100%; }
+
+    .banner-alert {
+      padding: 12px 16px;
+      border-radius: var(--card-radius);
+      border: 1px solid var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+      margin-bottom: 16px;
+      font-size: 13.5px;
+    }
+    .banner-confirm {
+      padding: 12px 16px;
+      border-radius: var(--card-radius);
+      border: 1px solid var(--warning);
+      background: var(--warning-soft);
+      color: var(--text-primary);
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      padding: 10px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    canvas#vibe-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+    }
+    footer.footer {
+      border-top: 1px solid var(--border-color);
+      padding: 12px 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 10;
+    }
+    .toggle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .switch-track {
+      width: 34px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      position: relative;
+      display: inline-block;
+      transition: background 150ms ease;
+    }
+    .switch-track.on { background: var(--accent); }
+    .switch-knob {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: left 150ms ease;
+    }
+    .switch-track.on .switch-knob { left: 18px; }
+
+    /* Tối ưu bố cục màn hình nhỏ: giữ thanh điều hướng và các nhóm lựa chọn theo chiều ngang */
+    @media (max-width: 640px) {
+      .container { padding-left: 10px; padding-right: 10px; }
+      nav.nav-tabs {
+        display: flex !important; flex-wrap: nowrap !important; gap: 6px;
+        overflow-x: auto; overflow-y: hidden; padding: 0 0 9px;
+        scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+      }
+      .nav-btn {
+        flex: 0 0 auto; width: auto !important; min-width: max-content;
+        padding: 8px 12px; font-size: 12px;
+        border: 1px solid var(--border-color) !important;
+        border-radius: 8px !important;
+      }
+      .sheet-kpis-4 { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+      .sheet-kpis-3 { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+      .sheet-kpi-cell {
+        min-width: 0; padding: 9px 10px;
+        border-right: 1px solid var(--border-color) !important;
+        border-bottom: 1px solid var(--border-color) !important;
+      }
+      .sheet-kpis-4 .sheet-kpi-cell:nth-child(2n),
+      .sheet-kpis-3 .sheet-kpi-cell:nth-child(2n) { border-right: none !important; }
+      .sheet-kpis-4 .sheet-kpi-cell:nth-last-child(-n+2),
+      .sheet-kpis-3 .sheet-kpi-cell:nth-last-child(-n+2) { border-bottom: none !important; }
+      .kpi-label { font-size: 11px; line-height: 1.3; }
+      .kpi-val { font-size: clamp(16px,4.5vw,20px); line-height: 1.25; margin-top: 4px; overflow-wrap: anywhere; }
+      .kpi-sub { font-size: 10px; line-height: 1.3; margin-top: 4px; }
+      .sheet-header { padding: 9px 10px; gap: 7px; }
+      .card-pad { padding: 10px; }
+      .segmented { display: flex; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; }
+      .seg-btn { flex: 0 0 auto; font-size: 11px; padding: 6px 9px; }
+      .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      table.ledger-table { min-width: 0; }
+      table.ledger-table th, table.ledger-table td { padding: 7px 8px; font-size: 12px; }
+      table.ledger-table th { font-size: 10.5px; }
+      table.ledger-table td.text-right { white-space: nowrap; }
+      .split-12 { gap: 10px !important; }
+      .page-header { gap: 8px; margin-bottom: 12px; }
+      .page-title { font-size: 19px; }
+      .held-kpi-layout { display: flex; flex-direction: column; border-right: 0 !important; }
+      .held-current {
+        padding: 13px 12px; text-align: center;
+        background: var(--accent-soft); border-bottom: 1px solid var(--border-color);
+      }
+      .held-current .kpi-label { font-size: 11px; font-weight: 800; color: var(--accent-soft-text); letter-spacing: .04em; }
+      .held-current .kpi-sub { font-size: 11px; }
+      .held-secondary { display: grid; grid-template-columns: 1fr 1fr; }
+      .held-secondary > div { padding: 9px 10px; min-width: 0; }
+      .held-secondary > div + div { border-left: 1px solid var(--border-color); }
+      .held-secondary .kpi-val { font-size: 15px; }
+    }
+    @media (min-width: 641px) {
+      .held-kpi-layout { display: flex; align-items: stretch; }
+      .held-current { flex: 1.15; padding: 12px 14px; align-self: center; }
+      .held-secondary { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+      .held-secondary > div { padding: 8px 12px; }
+      .held-secondary > div + div { border-top: 1px solid var(--border-color); }
+      .held-secondary .kpi-val { font-size: 17px; }
+    }
+
+  </style>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+<body>
+  <div class="app-shell">
+    <canvas id="vibe-canvas" aria-hidden="true"></canvas>
+
+    <header class="topbar">
+      <div class="container">
+        <div class="topbar-row-1">
+          <div class="brand-block">
+            <div class="brand-group">
+              <span class="brand-title">Loki_<span style="color:var(--accent)">Money</span></span>
+              <span style="font-size:11px;font-weight:700;padding:3px 10px;line-height:1.25;border-radius:999px;border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);letter-spacing:0.04em;white-space:nowrap">PHÂN HỆ · TỀ GIA</span>
+            </div>
+            <div class="brand-sub">
+              <span style="vertical-align:baseline">Tu thân,</span>
+              <span style="vertical-align:baseline"><strong style="color:var(--accent);vertical-align:baseline">Tề gia</strong>,</span>
+              <span style="vertical-align:baseline">Trị Quốc,</span>
+              <span style="vertical-align:baseline">Bình Thiên Hạ</span>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="toolbar-actions toolbar-row-mode">
+              <select id="mode-select" class="input" style="font-size:12px;font-weight:600;padding:4px 10px;min-width:175px" aria-label="Chọn chế độ giao diện">
+                <optgroup label="Cơ bản">
+                  <option value="light">Chế độ Sáng rõ</option>
+                  <option value="dark">Chế độ Tối dịu mắt</option>
+                  <option value="vibe">Bứt phá (Loki Vibe)</option>
+                  <option value="ledger">Sổ cái nhanh</option>
+                </optgroup>
+                <optgroup label="Màu sắc Trái cây">
+                  <option value="fruit_apple">Táo Đỏ (Đỏ tươi)</option>
+                  <option value="fruit_orange">Cam Ngọt (Cam ấm)</option>
+                  <option value="fruit_lemon">Chanh Vàng (Vàng rực)</option>
+                  <option value="fruit_kiwi">Kiwi Xanh (Xanh lá)</option>
+                  <option value="fruit_grape">Nho Tím (Tím mộng)</option>
+                  <option value="fruit_blueberry">Việt Quất (Xanh lam)</option>
+                </optgroup>
+                <optgroup label="Theo Mùa &amp; Lễ hội">
+                  <option value="season_spring">Mùa Xuân (Hoa Đào)</option>
+                  <option value="season_summer">Mùa Hạ (Nắng Biển)</option>
+                  <option value="season_autumn">Mùa Thu (Lá Vàng)</option>
+                  <option value="season_winter">Mùa Đông (Tuyết Rơi)</option>
+                  <option value="season_midautumn">Trung Thu (Trăng Rằm)</option>
+                  <option value="season_tet">Tết Nguyên Đán (Mai Đào &amp; Lì Xì)</option>
+                </optgroup>
+              </select>
+              <button id="btn-cycle-mode" class="btn-secondary" style="font-size:12.5px;padding:4px 9px" title="Đổi sang chế độ tiếp theo">↻</button>
+              <button id="btn-toggle-vibe-fx" class="btn-secondary" style="font-size:12px;padding:4px 10px;font-weight:600"></button>
+            </div>
+            <div class="toolbar-actions toolbar-row-io">
+              <button id="btn-import-json" class="btn-secondary" style="font-size:12px;padding:4px 10px">Nhập .json</button>
+              <button id="btn-export-json" class="btn-secondary" style="font-size:12px;padding:4px 10px">Xuất .json</button>
+              <input id="file-import-json" type="file" accept=".json,application/json" style="display:none" />
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-row-2">
+          <nav class="nav-tabs" id="nav-tabs" aria-label="Điều hướng chính">
+            <button class="nav-btn active" data-tab="cash">1. Tiền mặt &amp; Phân bổ</button>
+            <button class="nav-btn" data-tab="monthly">2. Chi tiêu hằng tháng</button>
+            <button class="nav-btn" data-tab="history">3. Lịch sử theo dõi tháng</button>
+            <button class="nav-btn" data-tab="held">4. Tiền giữ hộ</button>
+            <button class="nav-btn" data-tab="ideas">5. Ý tưởng chi tiêu</button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-view" class="main-content container"></main>
+
+    <footer class="footer">
+      <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px">
+        <span>Loki_Money · Lưu trữ tự động vào trình duyệt (localStorage)</span>
+        <span>Hoạt động 100% ngoại tuyến trong 1 tệp HTML duy nhất</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast-slot"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      window.__LOKI_EMBEDDED_DATA__ = {"cashOnHand":28500000,"budgetCalcMode":"planned","ideasIncludeMode":"enabled","activeMonthKey":"2026-12","mode":"light","vibeEffectsEnabled":true,"customAllocations":[{"id":"alloc_1","name":"Quỹ dự phòng khẩn cấp","amount":8000000},{"id":"alloc_2","name":"Gửi tiết kiệm cuối năm","amount":4500000},{"id":"alloc_3","name":"Quỹ biếu tặng gia đình","amount":1500000}],"heldTransactions":[{"id":"held_1","date":"2026-11-20","type":"Gửi vào","person":"Em gái (Minh Anh)","purpose":"Gửi giữ hộ tiền đóng học kỳ mới","amount":4200000,"note":"Chuyển khoản qua tiền mặt rút sẵn, hẹn đầu tháng 01/2027 lấy lại.","createdAt":1763625600000},{"id":"held_2","date":"2026-12-03","type":"Gửi vào","person":"Nhóm cầu lông thứ 5","purpose":"Quỹ sân cầu lông tháng 12","amount":1600000,"note":"Thu hộ 8 thành viên x 200.000 ₫.","createdAt":1764748800000},{"id":"held_3","date":"2026-12-10","type":"Rút ra","person":"Nhóm cầu lông thứ 5","purpose":"Thanh toán tiền thuê sân tuần 1 & tuần 2","amount":750000,"note":"Đã trả trực tiếp cho chủ sân, còn lại giữ cho 2 tuần cuối.","createdAt":1765353600000},{"id":"held_4","date":"2026-12-14","type":"Gửi vào","person":"Anh Tuấn (đồng nghiệp)","purpose":"Nhờ giữ hộ tiền đặt tiệc tất niên phòng","amount":1200000,"note":"Cập nhật mới nhất: giữ thêm đến cuối tuần này để đặt cọc nhà hàng.","createdAt":1765699200000}],"spendingIdeas":[{"id":"idea_1","title":"Nâng cấp ghế công thái học làm việc tại nhà","estimatedAmount":3200000,"priority":"Cao","enabled":true,"note":"Đang cân nhắc mẫu có tựa đầu để ngồi làm việc buổi tối đỡ mỏi lưng."},{"id":"idea_2","title":"Mua nồi chiên không dầu dung tích lớn","estimatedAmount":1850000,"priority":"Trung bình","enabled":true,"note":"Chờ đợt giảm giá cuối tháng hoặc kiểm tra lại dư tiền mặt."},{"id":"idea_3","title":"Đổi cặp lốp xe máy trước Tết","estimatedAmount":950000,"priority":"Cao","enabled":true,"note":"Lốp sau đã mòn gần vạch chỉ báo an toàn."},{"id":"idea_4","title":"Chuyến dã ngoại 2 ngày cuối tuần tại Đà Lạt","estimatedAmount":4200000,"priority":"Thấp","enabled":false,"note":"Chưa chốt lịch rảnh với nhóm bạn, tạm tắt khỏi phần trừ dự tính."}],"months":{"2026-09":{"monthKey":"2026-09","plannedBudget":9500000,"recordedCash":22400000,"expenses":[{"id":"exp_09_1","date":"2026-09-02","purpose":"Tiền thuê phòng và phí quản lý tháng 9","amount":4200000,"category":"Hóa đơn","status":"Đã chi","autoDeductCash":true},{"id":"exp_09_2","date":"2026-09-08","purpose":"Đi chợ thực phẩm và nấu ăn tuần 1–2","amount":2150000,"category":"Ăn uống","status":"Đã chi","autoDeductCash":true},{"id":"exp_09_3","date":"2026-09-18","purpose":"Điện, nước, internet cáp quang","amount":890000,"category":"Hóa đơn","status":"Đã chi","autoDeductCash":true},{"id":"exp_09_4","date":"2026-09-25","purpose":"Xăng xe và thay nhớt định kỳ","amount":640000,"category":"Di chuyển","status":"Đã chi","autoDeductCash":true},{"id":"exp_09_5","date":"2026-09-28","purpose":"Đồ gia dụng và nhu yếu phẩm","amount":920000,"category":"Sinh hoạt","status":"Đã chi","autoDeductCash":true}]},"2026-10":{"monthKey":"2026-10","plannedBudget":9800000,"recordedCash":24100000,"expenses":[{"id":"exp_10_1","date":"2026-10-03","purpose":"Tiền nhà và dịch vụ chung cư tháng 10","amount":4200000,"category":"Hóa đơn","status":"Đã chi","autoDeductCash":true},{"id":"exp_10_2","date":"2026-10-12","purpose":"Ăn uống và tiếp khách gia đình","amount":2950000,"category":"Ăn uống","status":"Đã chi","autoDeductCash":true},{"id":"exp_10_3","date":"2026-10-19","purpose":"Mua quà dịp 20/10 cho mẹ và chị","amount":1650000,"category":"Mua sắm","status":"Đã chi","autoDeductCash":true},{"id":"exp_10_4","date":"2026-10-24","purpose":"Tiền điện, nước, cước di động","amount":940000,"category":"Hóa đơn","status":"Đã chi","autoDeductCash":true},{"id":"exp_10_5","date":"2026-10-29","purpose":"Gửi xe và di chuyển nội thành","amount":510000,"category":"Di chuyển","status":"Đã chi","autoDeductCash":true}]},"2026-11":{"monthKey":"2026-11","plannedBudget":10200000,"recordedCash":26800000,"expenses":[{"id":"exp_11_1","date":"2026-11-02","purpose":"Tiền nhà tháng 11","amount":4200000,"category":"Hóa đơn","status":"Đã chi","autoDeductCash":true},{"id":"exp_11_2","date":"2026-11-11","purpose":"Siêu thị thực phẩm và đồ dùng sinh hoạt","amount":2640000,"category":"Ăn uống","status":"Đã chi","autoDeductCash":true},{"id":"exp_11_3","date":"2026-11-17","purpose":"Khám sức khỏe và mua vitamin","amount":1380000,"category":"Sinh hoạt","status":"Đã chi","autoDeductCash":true},{"id":"exp_11_4","date":"2026-11-23","purpose":"Hóa đơn điện, nước, internet","amount":870000,"category":"Hóa đơn","status":"Đã chi","autoDeductCash":true},{"id":"exp_11_5","date":"2026-11-27","purpose":"Xăng xe và vệ sinh bảo dưỡng nhỏ","amount":480000,"category":"Di chuyển","status":"Đã chi","autoDeductCash":true}]},"2026-12":{"monthKey":"2026-12","plannedBudget":10500000,"recordedCash":28500000,"expenses":[{"id":"exp_12_1","date":"2026-12-01","purpose":"Tiền thuê nhà và phí dịch vụ tháng 12","amount":4200000,"category":"Hóa đơn","status":"Đã chi","autoDeductCash":true},{"id":"exp_12_2","date":"2026-12-05","purpose":"Đi chợ thực phẩm sạch tuần đầu tháng","amount":1280000,"category":"Ăn uống","status":"Đã chi","autoDeductCash":true},{"id":"exp_12_3","date":"2026-12-09","purpose":"Đổ xăng, gửi xe và vé cầu đường","amount":420000,"category":"Di chuyển","status":"Đã chi","autoDeductCash":true},{"id":"exp_12_4","date":"2026-12-12","purpose":"Mua áo khoác giữ ấm mùa lạnh","amount":890000,"category":"Mua sắm","status":"Đã chi","autoDeductCash":true},{"id":"exp_12_5","date":"2026-12-20","purpose":"Đóng tiền điện, nước, internet cuối tháng","amount":950000,"category":"Hóa đơn","status":"Dự kiến","autoDeductCash":false},{"id":"exp_12_6","date":"2026-12-24","purpose":"Chuẩn bị bữa cơm họp mặt gia đình cuối năm","amount":1450000,"category":"Ăn uống","status":"Dự kiến","autoDeductCash":false}]}}};
+
+      var STORAGE_KEY = 'loki_money_data_v1';
+      var CATEGORIES = ['Ăn uống', 'Di chuyển', 'Sinh hoạt', 'Hóa đơn', 'Mua sắm', 'Khác'];
+
+      var uiState = {
+        activeTab: 'cash',
+        editingCash: false,
+        editingAllocId: null,
+        showNewMonth: false,
+        editingBudget: false,
+        editingExpenseId: null,
+        expSearch: '',
+        expFilterStatus: 'Tất cả',
+        expFilterCat: 'Tất cả',
+        historySelectedMonth: null,
+        historyEditingCashMonth: null,
+        editingHeldId: null,
+        heldFormType: 'Gửi vào',
+        heldFilterType: 'Tất cả',
+        heldSearch: '',
+        editingIdeaId: null,
+        ideaFilterEnabled: 'Tất cả',
+        ideaFilterPriority: 'Tất cả',
+        confirmAction: null,
+        toastMsg: null,
+        toastTimer: null,
+        chartHoverIdx: null
+      };
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function genId(prefix) {
+        return (prefix || 'id') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function formatVND(amount, showSign) {
+        var safe = Number.isFinite(amount) ? Math.round(amount) : 0;
+        var absFormatted = new Intl.NumberFormat('vi-VN').format(Math.abs(safe));
+        if (safe < 0) return '-' + absFormatted + ' ₫';
+        if (showSign && safe > 0) return '+' + absFormatted + ' ₫';
+        return absFormatted + ' ₫';
+      }
+
+      function formatMonthLabel(monthKey) {
+        var parts = String(monthKey || '').split('-');
+        if (parts.length !== 2) return monthKey;
+        return 'Tháng ' + parts[1] + '/' + parts[0];
+      }
+
+      function formatDateVN(dateStr) {
+        if (!dateStr) return '—';
+        var p = String(dateStr).split('-');
+        if (p.length !== 3) return dateStr;
+        return p[2] + '/' + p[1] + '/' + p[0];
+      }
+
+      function createSampleState(keepAppearance) {
+        return {
+          cashOnHand: 28500000,
+          budgetCalcMode: 'planned',
+          ideasIncludeMode: 'enabled',
+          activeMonthKey: '2026-12',
+          mode: keepAppearance && keepAppearance.mode ? keepAppearance.mode : 'light',
+          vibeEffectsEnabled: keepAppearance && typeof keepAppearance.vibeEffectsEnabled === 'boolean' ? keepAppearance.vibeEffectsEnabled : true,
+          customAllocations: [
+            { id: 'alloc_1', name: 'Quỹ dự phòng khẩn cấp', amount: 8000000 },
+            { id: 'alloc_2', name: 'Gửi tiết kiệm cuối năm', amount: 4500000 },
+            { id: 'alloc_3', name: 'Quỹ biếu tặng gia đình', amount: 1500000 }
+          ],
+          heldTransactions: [
+            {
+              id: 'held_1', date: '2026-11-20', type: 'Gửi vào', person: 'Em gái (Minh Anh)',
+              purpose: 'Gửi giữ hộ tiền đóng học kỳ mới', amount: 4200000,
+              note: 'Chuyển khoản qua tiền mặt rút sẵn, hẹn đầu tháng 01/2027 lấy lại.', createdAt: 1763625600000
+            },
+            {
+              id: 'held_2', date: '2026-12-03', type: 'Gửi vào', person: 'Nhóm cầu lông thứ 5',
+              purpose: 'Quỹ sân cầu lông tháng 12', amount: 1600000,
+              note: 'Thu hộ 8 thành viên x 200.000 ₫.', createdAt: 1764748800000
+            },
+            {
+              id: 'held_3', date: '2026-12-10', type: 'Rút ra', person: 'Nhóm cầu lông thứ 5',
+              purpose: 'Thanh toán tiền thuê sân tuần 1 & tuần 2', amount: 750000,
+              note: 'Đã trả trực tiếp cho chủ sân, còn lại giữ cho 2 tuần cuối.', createdAt: 1765353600000
+            },
+            {
+              id: 'held_4', date: '2026-12-14', type: 'Gửi vào', person: 'Anh Tuấn (đồng nghiệp)',
+              purpose: 'Nhờ giữ hộ tiền đặt tiệc tất niên phòng', amount: 1200000,
+              note: 'Cập nhật mới nhất: giữ thêm đến cuối tuần này để đặt cọc nhà hàng.', createdAt: 1765699200000
+            }
+          ],
+          spendingIdeas: [
+            { id: 'idea_1', title: 'Nâng cấp ghế công thái học làm việc tại nhà', estimatedAmount: 3200000, priority: 'Cao', enabled: true, note: 'Đang cân nhắc mẫu có tựa đầu để ngồi làm việc buổi tối đỡ mỏi lưng.' },
+            { id: 'idea_2', title: 'Mua nồi chiên không dầu dung tích lớn', estimatedAmount: 1850000, priority: 'Trung bình', enabled: true, note: 'Chờ đợt giảm giá cuối tháng hoặc kiểm tra lại dư tiền mặt.' },
+            { id: 'idea_3', title: 'Đổi cặp lốp xe máy trước Tết', estimatedAmount: 950000, priority: 'Cao', enabled: true, note: 'Lốp sau đã mòn gần vạch chỉ báo an toàn.' },
+            { id: 'idea_4', title: 'Chuyến dã ngoại 2 ngày cuối tuần tại Đà Lạt', estimatedAmount: 4200000, priority: 'Thấp', enabled: false, note: 'Chưa chốt lịch rảnh với nhóm bạn, tạm tắt khỏi phần trừ dự tính.' }
+          ],
+          months: {
+            '2026-09': {
+              monthKey: '2026-09', plannedBudget: 9500000, recordedCash: 22400000,
+              expenses: [
+                { id: 'exp_09_1', date: '2026-09-02', purpose: 'Tiền thuê phòng và phí quản lý tháng 9', amount: 4200000, category: 'Hóa đơn', status: 'Đã chi', autoDeductCash: true },
+                { id: 'exp_09_2', date: '2026-09-08', purpose: 'Đi chợ thực phẩm và nấu ăn tuần 1–2', amount: 2150000, category: 'Ăn uống', status: 'Đã chi', autoDeductCash: true },
+                { id: 'exp_09_3', date: '2026-09-18', purpose: 'Điện, nước, internet cáp quang', amount: 890000, category: 'Hóa đơn', status: 'Đã chi', autoDeductCash: true },
+                { id: 'exp_09_4', date: '2026-09-25', purpose: 'Xăng xe và thay nhớt định kỳ', amount: 640000, category: 'Di chuyển', status: 'Đã chi', autoDeductCash: true },
+                { id: 'exp_09_5', date: '2026-09-28', purpose: 'Đồ gia dụng và nhu yếu phẩm', amount: 920000, category: 'Sinh hoạt', status: 'Đã chi', autoDeductCash: true }
+              ]
+            },
+            '2026-10': {
+              monthKey: '2026-10', plannedBudget: 9800000, recordedCash: 24100000,
+              expenses: [
+                { id: 'exp_10_1', date: '2026-10-03', purpose: 'Tiền nhà và dịch vụ chung cư tháng 10', amount: 4200000, category: 'Hóa đơn', status: 'Đã chi', autoDeductCash: true },
+                { id: 'exp_10_2', date: '2026-10-12', purpose: 'Ăn uống và tiếp khách gia đình', amount: 2950000, category: 'Ăn uống', status: 'Đã chi', autoDeductCash: true },
+                { id: 'exp_10_3', date: '2026-10-19', purpose: 'Mua quà dịp 20/10 cho mẹ và chị', amount: 1650000, category: 'Mua sắm', status: 'Đã chi', autoDeductCash: true },
+                { id: 'exp_10_4', date: '2026-10-24', purpose: 'Tiền điện, nước, cước di động', amount: 940000, category: 'Hóa đơn', status: 'Đã chi', autoDeductCash: true },
+                { id: 'exp_10_5', date: '2026-10-29', purpose: 'Gửi xe và di chuyển nội thành', amount: 510000, category: 'Di chuyển', status: 'Đã chi', autoDeductCash: true }
+              ]
+            },
+            '2026-11': {
+              monthKey: '2026-11', plannedBudget: 10200000, recordedCash: 26800000,
+              expenses: [
+                { id: 'exp_11_1', date: '2026-11-02', purpose: 'Tiền nhà tháng 11', amount: 4200000, category: 'Hóa đơn', status: 'Đã chi', autoDeductCash: true },
+                { id: 'exp_11_2', date: '2026-11-11', purpose: 'Siêu thị thực phẩm và đồ dùng sinh hoạt', amount: 2640000, category: 'Ăn uống', status: 'Đã chi', autoDeductCash: true },
+                { id: 'exp_11_3', date: '2026-11-17', purpose: 'Khám sức khỏe và mua vitamin', amount: 1380000, category: 'Sinh hoạt', status: 'Đã chi', autoDeductCash: true },
+                { id: 'exp_11_4', date: '2026-11-23', purpose: 'Hóa đơn điện, nước, internet', amount: 870000, category: 'Hóa đơn', status: 'Đã chi', autoDeductCash: true },
+                { id: 'exp_11_5', date: '2026-11-27', purpose: 'Xăng xe và vệ sinh bảo dưỡng nhỏ', amount: 480000, category: 'Di chuyển', status: 'Đã chi', autoDeductCash: true }
+              ]
+            },
+            '2026-12': {
+              monthKey: '2026-12', plannedBudget: 10500000, recordedCash: 28500000,
+              expenses: [
+                { id: 'exp_12_1', date: '2026-12-01', purpose: 'Tiền thuê nhà và phí dịch vụ tháng 12', amount: 4200000, category: 'Hóa đơn', status: 'Đã chi', autoDeductCash: true },
+                { id: 'exp_12_2', date: '2026-12-05', purpose: 'Đi chợ thực phẩm sạch tuần đầu tháng', amount: 1280000, category: 'Ăn uống', status: 'Đã chi', autoDeductCash: true },
+                { id: 'exp_12_3', date: '2026-12-09', purpose: 'Đổ xăng, gửi xe và vé cầu đường', amount: 420000, category: 'Di chuyển', status: 'Đã chi', autoDeductCash: true },
+                { id: 'exp_12_4', date: '2026-12-12', purpose: 'Mua áo khoác giữ ấm mùa lạnh', amount: 890000, category: 'Mua sắm', status: 'Đã chi', autoDeductCash: true },
+                { id: 'exp_12_5', date: '2026-12-20', purpose: 'Đóng tiền điện, nước, internet cuối tháng', amount: 950000, category: 'Hóa đơn', status: 'Dự kiến', autoDeductCash: false },
+                { id: 'exp_12_6', date: '2026-12-24', purpose: 'Chuẩn bị bữa cơm họp mặt gia đình cuối năm', amount: 1450000, category: 'Ăn uống', status: 'Dự kiến', autoDeductCash: false }
+              ]
+            }
+          }
+        };
+      }
+
+      function createEmptyState(keepAppearance) {
+        var now = new Date();
+        var ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+        var m = {};
+        m[ym] = { monthKey: ym, plannedBudget: 0, recordedCash: 0, expenses: [] };
+        return {
+          cashOnHand: 0,
+          budgetCalcMode: 'planned',
+          ideasIncludeMode: 'enabled',
+          activeMonthKey: ym,
+          mode: keepAppearance && keepAppearance.mode ? keepAppearance.mode : 'light',
+          vibeEffectsEnabled: keepAppearance && typeof keepAppearance.vibeEffectsEnabled === 'boolean' ? keepAppearance.vibeEffectsEnabled : true,
+          customAllocations: [],
+          heldTransactions: [],
+          spendingIdeas: [],
+          months: m
+        };
+      }
+
+      function loadState() {
+        if (window.__LOKI_EMBEDDED_DATA__ && window.__LOKI_EMBEDDED_DATA__.months) {
+          return window.__LOKI_EMBEDDED_DATA__;
+        }
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createSampleState();
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.months) return Object.assign(createSampleState(), parsed);
+        } catch (e) {}
+        return createSampleState();
+      }
+
+      var state = loadState();
+
+      function saveState() {
+        document.documentElement.setAttribute('data-mode', state.mode || 'light');
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        syncVibeCanvas();
+      }
+
+      var ALL_MODES = [
+        'light', 'dark', 'vibe', 'ledger',
+        'fruit_apple', 'fruit_orange', 'fruit_lemon', 'fruit_kiwi', 'fruit_grape', 'fruit_blueberry',
+        'season_spring', 'season_summer', 'season_autumn', 'season_winter', 'season_midautumn', 'season_tet'
+      ];
+      var PARTICLE_MODES = {
+        light: 1, dark: 1, vibe: 1, ledger: 1,
+        fruit_apple: 1, fruit_orange: 1, fruit_lemon: 1, fruit_kiwi: 1, fruit_grape: 1, fruit_blueberry: 1,
+        season_spring: 1, season_summer: 1, season_autumn: 1, season_winter: 1, season_midautumn: 1, season_tet: 1
+      };
+
+      // Hiệu ứng rơi nền cho toàn bộ 16 chế độ
+      var vibeAnimId = 0;
+      var vibeParticles = [];
+      function drawLeaf(ctx, x, y, size, color) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.ellipse(x, y, size * 0.45, size * 0.22, -0.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      function drawModeParticle(ctx, mode, p) {
+        var s = p.size;
+        if (mode === 'light') {
+          if (p.variant % 2 === 0) {
+            ctx.strokeStyle = '#3b82f6'; ctx.fillStyle = 'rgba(59, 130, 246, 0.10)'; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.arc(0, 0, s * 0.85, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#2563eb'; ctx.font = '600 ' + Math.round(s * 0.9) + 'px system-ui, sans-serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('₫', 0, 1);
+          } else {
+            ctx.fillStyle = '#64748b'; ctx.beginPath();
+            ctx.moveTo(0, -s * 0.48); ctx.lineTo(s * 0.28, 0); ctx.lineTo(0, s * 0.48); ctx.lineTo(-s * 0.28, 0);
+            ctx.closePath(); ctx.fill();
+          }
+        } else if (mode === 'dark') {
+          if (p.variant % 3 === 0) {
+            ctx.strokeStyle = '#60a5fa'; ctx.fillStyle = 'rgba(96, 165, 250, 0.12)'; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.arc(0, 0, s * 0.82, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#93c5fd'; ctx.font = '600 ' + Math.round(s * 0.88) + 'px system-ui, sans-serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('₫', 0, 1);
+          } else {
+            ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.arc(0, 0, s * 0.24, 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (mode === 'ledger') {
+          ctx.strokeStyle = '#71717a'; ctx.lineWidth = 1.1;
+          if (p.variant % 2 === 0) {
+            ctx.beginPath(); ctx.arc(0, 0, s * 0.72, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = '#52525b'; ctx.font = '600 ' + Math.round(s * 0.82) + 'px system-ui, sans-serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('₫', 0, 1);
+          } else {
+            ctx.strokeRect(-s * 0.35, -s * 0.35, s * 0.7, s * 0.7);
+          }
+        } else if (mode === 'vibe') {
+          if (p.variant % 3 === 0) {
+            ctx.strokeStyle = '#fbbf24'; ctx.fillStyle = 'rgba(245, 158, 11, 0.22)'; ctx.lineWidth = 1.25;
+            ctx.beginPath(); ctx.arc(0, 0, s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#fde68a'; ctx.font = '600 ' + Math.round(s) + 'px system-ui, sans-serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('₫', 0, 1);
+          } else {
+            ctx.fillStyle = '#34d399'; ctx.beginPath();
+            ctx.moveTo(0, -s * 0.6); ctx.lineTo(s * 0.3, 0); ctx.lineTo(0, s * 0.6); ctx.lineTo(-s * 0.3, 0);
+            ctx.closePath(); ctx.fill();
+          }
+        } else if (mode === 'fruit_apple') {
+          ctx.fillStyle = '#dc2626';
+          ctx.beginPath(); ctx.arc(-s * 0.22, 0, s * 0.62, 0, Math.PI * 2); ctx.arc(s * 0.22, 0, s * 0.62, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#78350f'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(0, -s * 0.45); ctx.lineTo(s * 0.1, -s * 0.95); ctx.stroke();
+          drawLeaf(ctx, s * 0.35, -s * 0.72, s * 0.65, '#16a34a');
+        } else if (mode === 'fruit_orange') {
+          ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(0, 0, s * 0.75, 0, Math.PI * 2); ctx.fill();
+          if (p.variant % 2 === 1) {
+            ctx.strokeStyle = '#fff7ed'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(0, 0, s * 0.58, 0, Math.PI * 2); ctx.stroke();
+          } else {
+            drawLeaf(ctx, s * 0.28, -s * 0.75, s * 0.65, '#16a34a');
+          }
+        } else if (mode === 'fruit_lemon') {
+          ctx.fillStyle = '#eab308'; ctx.beginPath(); ctx.ellipse(0, 0, s * 0.88, s * 0.6, 0, 0, Math.PI * 2); ctx.fill();
+          drawLeaf(ctx, s * 0.2, -s * 0.68, s * 0.6, '#16a34a');
+        } else if (mode === 'fruit_kiwi') {
+          ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.arc(0, 0, s * 0.85, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(0, 0, s * 0.72, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#dcfce7'; ctx.beginPath(); ctx.arc(0, 0, s * 0.28, 0, Math.PI * 2); ctx.fill();
+        } else if (mode === 'fruit_grape') {
+          ctx.fillStyle = '#7c3aed';
+          var gp = [[-0.34, -0.35], [0, -0.35], [0.34, -0.35], [-0.18, 0], [0.18, 0], [0, 0.35]];
+          for (var g = 0; g < gp.length; g++) { ctx.beginPath(); ctx.arc(gp[g][0] * s, gp[g][1] * s, s * 0.26, 0, Math.PI * 2); ctx.fill(); }
+          drawLeaf(ctx, 0, -s * 0.7, s * 0.55, '#16a34a');
+        } else if (mode === 'fruit_blueberry') {
+          ctx.fillStyle = '#1d4ed8'; ctx.beginPath(); ctx.arc(0, 0, s * 0.72, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#93c5fd'; ctx.beginPath(); ctx.arc(-s * 0.2, -s * 0.2, s * 0.16, 0, Math.PI * 2); ctx.fill();
+        } else if (mode === 'season_spring') {
+          ctx.fillStyle = p.variant % 2 === 0 ? '#f472b6' : '#f9a8d4';
+          for (var sp = 0; sp < 5; sp++) {
+            var a1 = (sp * Math.PI * 2) / 5;
+            ctx.beginPath(); ctx.ellipse(Math.cos(a1) * s * 0.45, Math.sin(a1) * s * 0.45, s * 0.36, s * 0.22, a1, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(0, 0, s * 0.18, 0, Math.PI * 2); ctx.fill();
+        } else if (mode === 'season_summer') {
+          ctx.fillStyle = p.variant % 2 === 0 ? '#f59e0b' : '#0ea5e9';
+          ctx.beginPath(); ctx.arc(0, 0, s * 0.55, 0, Math.PI * 2); ctx.fill();
+        } else if (mode === 'season_autumn') {
+          ctx.fillStyle = p.variant % 3 === 0 ? '#d97706' : (p.variant % 3 === 1 ? '#dc2626' : '#f59e0b');
+          ctx.beginPath();
+          ctx.moveTo(0, -s * 0.85); ctx.lineTo(s * 0.35, -s * 0.2); ctx.lineTo(s * 0.85, -s * 0.15);
+          ctx.lineTo(s * 0.4, s * 0.25); ctx.lineTo(s * 0.5, s * 0.75); ctx.lineTo(0, s * 0.45);
+          ctx.lineTo(-s * 0.5, s * 0.75); ctx.lineTo(-s * 0.4, s * 0.25); ctx.lineTo(-s * 0.85, -s * 0.15);
+          ctx.lineTo(-s * 0.35, -s * 0.2); ctx.closePath(); ctx.fill();
+        } else if (mode === 'season_winter') {
+          ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1.4;
+          for (var w = 0; w < 6; w++) {
+            var a2 = (w * Math.PI) / 3;
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a2) * s * 0.85, Math.sin(a2) * s * 0.85); ctx.stroke();
+          }
+        } else if (mode === 'season_midautumn') {
+          if (p.variant % 2 === 0) {
+            ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.ellipse(0, 0, s * 0.62, s * 0.76, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#facc15'; ctx.fillRect(-s * 0.3, -s * 0.82, s * 0.6, s * 0.14); ctx.fillRect(-s * 0.3, s * 0.68, s * 0.6, s * 0.14);
+          } else {
+            ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(0, 0, s * 0.62, 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (mode === 'season_tet') {
+          if (p.variant % 3 === 0) {
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(-s * 0.5, -s * 0.72, s, s * 1.4);
+            ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.3; ctx.strokeRect(-s * 0.5, -s * 0.72, s, s * 1.4);
+          } else {
+            ctx.fillStyle = p.variant % 2 === 0 ? '#facc15' : '#fb7185';
+            for (var tt = 0; tt < 5; tt++) {
+              var a3 = (tt * Math.PI * 2) / 5;
+              ctx.beginPath(); ctx.ellipse(Math.cos(a3) * s * 0.44, Math.sin(a3) * s * 0.44, s * 0.34, s * 0.22, a3, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+        }
+      }
+      function syncVibeCanvas() {
+        var canvas = document.getElementById('vibe-canvas');
+        var active = Boolean(PARTICLE_MODES[state.mode]) && state.vibeEffectsEnabled && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!active) {
+          if (vibeAnimId) cancelAnimationFrame(vibeAnimId);
+          vibeAnimId = 0;
+          var ctxClear = canvas.getContext('2d');
+          if (ctxClear) ctxClear.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.style.display = 'none';
+          return;
+        }
+        canvas.style.display = 'block';
+        if (vibeAnimId) return;
+        var ctx = canvas.getContext('2d');
+        var w = canvas.width = window.innerWidth;
+        var h = canvas.height = window.innerHeight;
+        vibeParticles = [];
+        var count = Math.min(26, Math.max(15, Math.floor(w / 56)));
+        for (var i = 0; i < count; i++) {
+          vibeParticles.push({
+            x: Math.random() * w, y: Math.random() * h,
+            size: 11 + Math.random() * 5.5,
+            sy: 0.55 + Math.random() * 0.75, sx: (Math.random() - 0.5) * 0.25,
+            rot: Math.random() * Math.PI * 2, rSpeed: (Math.random() - 0.5) * 0.018,
+            sway: Math.random() * Math.PI * 2,
+            op: state.mode === 'ledger' ? 0.45 + Math.random() * 0.2 : 0.56 + Math.random() * 0.26,
+            variant: i
+          });
+        }
+        function loop() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+          ctx.clearRect(0, 0, w, h);
+          for (var j = 0; j < vibeParticles.length; j++) {
+            var p = vibeParticles[j];
+            p.sway += 0.018;
+            p.y += p.sy; p.x += p.sx + Math.sin(p.sway) * 0.2; p.rot += p.rSpeed;
+            if (p.y - p.size * 2 > h) { p.y = -p.size * 2; p.x = Math.random() * w; }
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.globalAlpha = p.op;
+            ctx.shadowColor = 'rgba(15, 23, 42, 0.22)';
+            ctx.shadowBlur = 4;
+            ctx.shadowOffsetY = 2;
+            drawModeParticle(ctx, state.mode, p);
+            ctx.restore();
+          }
+          vibeAnimId = requestAnimationFrame(loop);
+        }
+        vibeAnimId = requestAnimationFrame(loop);
+      }
+
+      function computeMonthMetrics(ledger) {
+        if (!ledger) return { plannedBudget: 0, actualSpent: 0, plannedPending: 0, remainingBudget: 0, remainingAfterPlanned: 0 };
+        var actualSpent = 0, plannedPending = 0;
+        for (var i = 0; i < ledger.expenses.length; i++) {
+          var item = ledger.expenses[i];
+          if (item.status === 'Đã chi') actualSpent += item.amount;
+          else plannedPending += item.amount;
+        }
+        return {
+          plannedBudget: ledger.plannedBudget,
+          actualSpent: actualSpent,
+          plannedPending: plannedPending,
+          remainingBudget: ledger.plannedBudget - actualSpent,
+          remainingAfterPlanned: ledger.plannedBudget - actualSpent - plannedPending
+        };
+      }
+
+      function computeHeldSummary() {
+        var dep = 0, wdr = 0;
+        for (var i = 0; i < state.heldTransactions.length; i++) {
+          var t = state.heldTransactions[i];
+          if (t.type === 'Gửi vào') dep += t.amount;
+          else wdr += t.amount;
+        }
+        var sorted = state.heldTransactions.slice().sort(function (a, b) {
+          var d = b.date.localeCompare(a.date);
+          return d !== 0 ? d : b.createdAt - a.createdAt;
+        });
+        return {
+          totalDeposit: dep,
+          totalWithdraw: wdr,
+          balance: dep - wdr,
+          latest: sorted[0] || null,
+          isOverdrawn: (dep - wdr) < 0
+        };
+      }
+
+      function showToast(msg) {
+        uiState.toastMsg = msg;
+        if (uiState.toastTimer) clearTimeout(uiState.toastTimer);
+        renderToast();
+        uiState.toastTimer = setTimeout(function () {
+          uiState.toastMsg = null;
+          renderToast();
+        }, 3400);
+      }
+
+      function renderToast() {
+        var slot = document.getElementById('toast-slot');
+        slot.innerHTML = uiState.toastMsg ? '<div class="toast">' + esc(uiState.toastMsg) + '</div>' : '';
+      }
+
+      function renderTopControls() {
+        var modeSel = document.getElementById('mode-select');
+        modeSel.value = state.mode;
+        var fxBtn = document.getElementById('btn-toggle-vibe-fx');
+        fxBtn.style.display = 'inline-block';
+        fxBtn.textContent = 'Hiệu ứng: ' + (state.vibeEffectsEnabled ? 'Bật' : 'Tắt');
+        if (state.vibeEffectsEnabled) {
+          fxBtn.style.backgroundColor = 'var(--accent-soft)';
+          fxBtn.style.borderColor = 'var(--accent)';
+          fxBtn.style.color = 'var(--accent-soft-text)';
+        } else {
+          fxBtn.style.backgroundColor = '';
+          fxBtn.style.borderColor = '';
+          fxBtn.style.color = '';
+        }
+        var navBtns = document.querySelectorAll('#nav-tabs .nav-btn');
+        for (var i = 0; i < navBtns.length; i++) {
+          if (navBtns[i].getAttribute('data-tab') === uiState.activeTab) {
+            navBtns[i].classList.add('active');
+          } else {
+            navBtns[i].classList.remove('active');
+          }
+        }
+      }
+
+      // ================== TRANG 1: TIỀN MẶT & PHÂN BỔ ==================
+      function renderCashView(root) {
+        var ledger = state.months[state.activeMonthKey];
+        var m = computeMonthMetrics(ledger);
+        var held = computeHeldSummary();
+        var plannedTotal = m.plannedPending;
+        var plannedCount = ledger ? ledger.expenses.filter(function (x) { return x.status === 'Dự kiến'; }).length : 0;
+        // Khoản dự kiến nằm trong quỹ ngân sách tháng, không cộng lần thứ hai.
+        // Ở chế độ Thực chi, phải cộng cả khoản đã chi và khoản còn dự kiến.
+        var monthlyAlloc = state.budgetCalcMode === 'planned'
+          ? m.plannedBudget
+          : (state.budgetCalcMode === 'actual'
+              ? m.actualSpent + plannedTotal
+              : Math.max(m.plannedBudget, m.actualSpent + plannedTotal));
+        var isActualExceeding = m.actualSpent > m.plannedBudget;
+        var excessAmt = Math.max(0, m.actualSpent - m.plannedBudget);
+        var customTotal = state.customAllocations.reduce(function (s, a) { return s + a.amount; }, 0);
+        var totalAllocated = monthlyAlloc + held.balance + customTotal;
+        var availAfterHeldPlanned = state.cashOnHand - totalAllocated;
+        var unallocated = availAfterHeldPlanned;
+
+        var selectedIdeas = state.ideasIncludeMode === 'enabled'
+          ? state.spendingIdeas.filter(function (i) { return i.enabled; })
+          : state.spendingIdeas;
+        var ideasTotal = selectedIdeas.reduce(function (s, i) { return s + i.estimatedAmount; }, 0);
+        var estAfterIdeas = availAfterHeldPlanned - ideasTotal;
+
+        var cashBoxHtml = uiState.editingCash
+          ? '<form id="form-cash" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><input id="inp-cash" type="number" min="0" step="10000" class="input font-num text-right" style="width:145px;font-weight:700;padding:4px 8px" value="' + state.cashOnHand + '" /><button type="submit" class="btn-primary" style="padding:4px 10px;font-size:12px">Lưu</button><button type="button" id="btn-cancel-cash" class="btn-secondary" style="padding:4px 8px;font-size:12px">Hủy</button></form>'
+          : '<div style="display:flex;align-items:center;gap:8px"><span class="font-num" style="font-size:17px;font-weight:700;color:var(--accent)">' + formatVND(state.cashOnHand) + '</span><button type="button" id="btn-edit-cash" class="btn-secondary" style="padding:4px 9px;font-size:12px">Sửa</button></div>';
+
+        var customRows = state.customAllocations.length === 0
+          ? '<div style="padding:24px;text-align:center;font-size:13px;color:var(--text-muted)">Chưa có mục phân bổ tùy chọn nào.</div>'
+          : '<div class="table-wrap"><table class="ledger-table"><thead><tr><th>Tên mục phân bổ</th><th class="text-right">Số tiền</th><th class="text-right">Thao tác</th></tr></thead><tbody>' +
+            state.customAllocations.map(function (a) {
+              if (uiState.editingAllocId === a.id) {
+                return '<tr style="background:var(--accent-soft)"><td><input class="input full-w" id="edit-alloc-name" value="' + esc(a.name) + '" /></td><td class="text-right"><input class="input font-num text-right" id="edit-alloc-amt" type="number" min="0" step="10000" style="width:115px" value="' + a.amount + '" /></td><td class="text-right"><button class="btn-primary" data-save-alloc="' + esc(a.id) + '" style="padding:4px 8px;font-size:12px">Lưu</button> <button class="btn-secondary" id="cancel-alloc-edit" style="padding:4px 8px;font-size:12px">Hủy</button></td></tr>';
+              }
+              return '<tr><td style="font-weight:500">' + esc(a.name) + '</td><td class="text-right font-num" style="font-weight:600">' + formatVND(a.amount) + '</td><td class="text-right"><button class="link-btn" data-edit-alloc="' + esc(a.id) + '">Sửa</button> <button class="link-btn danger" data-del-alloc="' + esc(a.id) + '">Xóa</button></td></tr>';
+            }).join('') + '</tbody></table></div>';
+
+        var exceedAlertHtml = isActualExceeding
+          ? '<div style="padding:8px 14px;border-bottom:1px solid var(--warning);background:var(--warning-soft);color:var(--warning);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:12px"><span><strong>Lưu ý:</strong> Thực chi (' + formatVND(m.actualSpent) + ') đang vượt ngân sách dự kiến (' + formatVND(m.plannedBudget) + ') là <strong class="font-num">+' + formatVND(excessAmt) + '</strong>.</span>' + (state.budgetCalcMode === 'planned' ? '<button type="button" id="btn-switch-actual-now" class="btn-primary" style="padding:3px 10px;font-size:12px">Tính theo Thực chi ngay</button>' : '') + '</div>'
+          : '';
+
+        var modeAppliedText = state.budgetCalcMode === 'planned'
+          ? 'Ngân sách dự kiến'
+          : (state.budgetCalcMode === 'actual' ? 'Thực tế đã chi' : (isActualExceeding ? 'Thực chi (vượt dự kiến)' : 'Mức cao hơn (dự kiến)'));
+
+        root.innerHTML =
+          '<div class="sheet">' +
+            '<div class="sheet-header">' +
+              '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">' +
+                '<h1 style="font-size:18px;font-weight:700;margin:0">Tiền mặt &amp; Phân bổ</h1>' +
+                '<span style="color:var(--border-strong)">·</span>' +
+                '<span class="muted" style="font-size:12px;font-weight:500">Đang giữ:</span>' +
+                cashBoxHtml +
+              '</div>' +
+              '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">' +
+                '<span class="muted" style="font-size:12px;font-weight:500">Tính ' + esc(formatMonthLabel(state.activeMonthKey)) + ':</span>' +
+                '<div class="segmented">' +
+                  '<button class="seg-btn ' + (state.budgetCalcMode === 'planned' ? 'active' : '') + '" id="seg-budget-planned">Dự kiến (' + formatVND(m.plannedBudget) + ')</button>' +
+                  '<button class="seg-btn ' + (state.budgetCalcMode === 'actual' ? 'active' : '') + '" id="seg-budget-actual">Thực chi (' + formatVND(m.actualSpent) + ')</button>' +
+                  '<button class="seg-btn ' + (state.budgetCalcMode === 'max' ? 'active' : '') + '" id="seg-budget-max">Mức cao hơn (vượt lấy thực chi)</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            exceedAlertHtml +
+            '<div class="sheet-kpis-4">' +
+              '<div class="sheet-kpi-cell"><div class="kpi-label">Tổng tiền mặt đang giữ</div><div class="kpi-val font-num">' + formatVND(state.cashOnHand) + '</div><div class="kpi-sub">Số tiền mặt hiện có</div></div>' +
+              '<div class="sheet-kpi-cell"><div class="kpi-label">Tổng nghĩa vụ phân bổ</div><div class="kpi-val font-num">' + formatVND(totalAllocated) + '</div><div class="kpi-sub ' + (unallocated < 0 ? 'neg' : '') + '">' + (unallocated >= 0 ? 'Chưa phân bổ: ' + formatVND(unallocated) : 'Phân bổ vượt tiền mặt: ' + formatVND(Math.abs(unallocated))) + '</div></div>' +
+              '<div class="sheet-kpi-cell"><div class="kpi-label">Còn khả dụng sau phân bổ</div><div class="kpi-val font-num ' + (availAfterHeldPlanned >= 0 ? 'pos' : 'neg') + '">' + formatVND(availAfterHeldPlanned) + '</div><div class="kpi-sub ' + (availAfterHeldPlanned >= 0 ? 'pos' : 'neg') + '">' + (availAfterHeldPlanned >= 0 ? 'Có thể sử dụng' : 'Phân bổ vượt tiền mặt') + '</div></div>' +
+              '<div class="sheet-kpi-cell"><div class="kpi-label">Ước tính sau "Ý tưởng chi tiêu"</div><div class="kpi-val font-num ' + (estAfterIdeas >= 0 ? '' : 'neg') + '">' + formatVND(estAfterIdeas) + '</div><div class="kpi-sub">Trừ ' + selectedIdeas.length + ' ý tưởng (' + formatVND(ideasTotal) + ')</div></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="split-12" style="gap:14px">' +
+            '<div class="sheet col-7" style="margin-bottom:0">' +
+              '<div class="sheet-header"><div style="font-size:14px;font-weight:700">Chi tiết phân bổ</div><span class="muted" style="font-size:12px">Đồng bộ tự động</span></div>' +
+              '<div class="table-wrap"><table class="ledger-table"><thead><tr><th>Khoản mục</th><th>Nguồn</th><th class="text-right">Số tiền</th></tr></thead><tbody>' +
+                '<tr><td style="font-weight:600">1. Chi tiêu ' + esc(formatMonthLabel(state.activeMonthKey)) + '</td><td style="font-size:12px" class="muted"><div>Đang tính: <strong style="color:var(--text-primary)">' + esc(modeAppliedText) + '</strong></div><button class="link-btn accent" style="padding:0" data-go="monthly">Mở Chi tiêu hằng tháng</button></td><td class="text-right font-num" style="font-weight:700">' + formatVND(monthlyAlloc) + (isActualExceeding ? '<div class="neg" style="font-size:11px">+' + formatVND(excessAmt) + ' vượt</div>' : '') + '</td></tr>' +
+                '<tr><td style="font-weight:600">2. Giữ hộ</td><td style="font-size:12px" class="muted"><div>Gửi vào − Rút ra</div><button class="link-btn accent" style="padding:0" data-go="held">Mở sheet giữ hộ</button></td><td class="text-right font-num ' + (held.isOverdrawn ? 'neg' : '') + '" style="font-weight:700">' + formatVND(held.balance) + '</td></tr>' +
+                '<tr><td style="font-weight:600">3. Dự chi (đã nằm trong ngân sách)</td><td style="font-size:12px" class="muted"><div>' + plannedCount + ' khoản chưa chi · không cộng trùng</div><button class="link-btn accent" style="padding:0" data-go="monthly">Xem dự chi</button></td><td class="text-right font-num" style="font-weight:700">' + formatVND(plannedTotal) + '</td></tr>' +
+              '</tbody></table></div>' +
+              '<div style="padding:12px 14px;border-top:1px solid var(--border-color);background:var(--bg-subtle)">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
+                  '<span style="font-size:12.5px;font-weight:700">Đối chiếu "Ý tưởng chi tiêu" (' + selectedIdeas.length + ' mục)</span>' +
+                  '<div class="segmented"><button class="seg-btn ' + (state.ideasIncludeMode === 'enabled' ? 'active' : '') + '" id="seg-ideas-enabled">Chỉ ý tưởng đang bật</button><button class="seg-btn ' + (state.ideasIncludeMode === 'all' ? 'active' : '') + '" id="seg-ideas-all">Toàn bộ ý tưởng</button></div>' +
+                '</div>' +
+                '<div class="sheet-kpis-3" style="background:var(--bg-surface);border:1px solid var(--border-color);border-radius:8px;overflow:hidden">' +
+                  '<div class="sheet-kpi-cell" style="padding:9px 12px"><div class="kpi-label">Khả dụng trước ý tưởng</div><div class="font-num" style="font-weight:700;margin-top:2px">' + formatVND(availAfterHeldPlanned) + '</div></div>' +
+                  '<div class="sheet-kpi-cell" style="padding:9px 12px"><div class="kpi-label">Tổng ý tưởng trừ</div><div class="font-num warn" style="font-weight:700;margin-top:2px">-' + formatVND(ideasTotal) + '</div></div>' +
+                  '<div class="sheet-kpi-cell" style="padding:9px 12px"><div class="kpi-label">Còn lại sau cùng</div><div class="font-num ' + (estAfterIdeas >= 0 ? 'pos' : 'neg') + '" style="font-weight:700;margin-top:2px">' + formatVND(estAfterIdeas) + '</div></div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="sheet col-5" style="margin-bottom:0">' +
+              '<div class="sheet-header"><div style="font-size:14px;font-weight:700">4. Các mục phân bổ tùy chọn</div><div class="font-num" style="font-weight:700;color:var(--accent)">' + formatVND(customTotal) + '</div></div>' +
+              '<form id="form-add-alloc" style="padding:10px 12px;border-bottom:1px solid var(--border-color);display:flex;flex-wrap:wrap;gap:6px;align-items:center">' +
+                '<input id="new-alloc-name" class="input" style="flex:1;min-width:130px" placeholder="Tên mục (vd: Quỹ dự phòng)" required />' +
+                '<input id="new-alloc-amt" type="number" min="0" step="10000" class="input font-num text-right" style="width:120px" placeholder="Số tiền (₫)" required />' +
+                '<button type="submit" class="btn-primary">Thêm</button>' +
+              '</form>' +
+              customRows +
+            '</div>' +
+          '</div>';
+
+        // Gắn sự kiện
+        if (uiState.editingCash) {
+          document.getElementById('form-cash').onsubmit = function (e) {
+            e.preventDefault();
+            var val = Math.max(0, Number(document.getElementById('inp-cash').value) || 0);
+            state.cashOnHand = val;
+            if (state.months[state.activeMonthKey]) state.months[state.activeMonthKey].recordedCash = val;
+            uiState.editingCash = false;
+            saveState(); render();
+          };
+          document.getElementById('btn-cancel-cash').onclick = function () { uiState.editingCash = false; render(); };
+        } else {
+          document.getElementById('btn-edit-cash').onclick = function () { uiState.editingCash = true; render(); };
+        }
+
+        document.getElementById('seg-budget-planned').onclick = function () { state.budgetCalcMode = 'planned'; saveState(); render(); };
+        document.getElementById('seg-budget-actual').onclick = function () { state.budgetCalcMode = 'actual'; saveState(); render(); };
+        document.getElementById('seg-budget-max').onclick = function () { state.budgetCalcMode = 'max'; saveState(); render(); };
+        var swAct = document.getElementById('btn-switch-actual-now');
+        if (swAct) { swAct.onclick = function () { state.budgetCalcMode = 'actual'; saveState(); render(); }; }
+        document.getElementById('seg-ideas-enabled').onclick = function () { state.ideasIncludeMode = 'enabled'; saveState(); render(); };
+        document.getElementById('seg-ideas-all').onclick = function () { state.ideasIncludeMode = 'all'; saveState(); render(); };
+
+        document.getElementById('form-add-alloc').onsubmit = function (e) {
+          e.preventDefault();
+          var name = document.getElementById('new-alloc-name').value.trim();
+          var amt = Math.max(0, Number(document.getElementById('new-alloc-amt').value) || 0);
+          if (!name) return;
+          state.customAllocations.push({ id: genId('alloc'), name: name, amount: amt });
+          saveState(); render();
+        };
+
+        var goBtns = root.querySelectorAll('[data-go]');
+        for (var g = 0; g < goBtns.length; g++) {
+          goBtns[g].onclick = function () { uiState.activeTab = this.getAttribute('data-go'); render(); };
+        }
+        var editBtns = root.querySelectorAll('[data-edit-alloc]');
+        for (var eIdx = 0; eIdx < editBtns.length; eIdx++) {
+          editBtns[eIdx].onclick = function () { uiState.editingAllocId = this.getAttribute('data-edit-alloc'); render(); };
+        }
+        var delBtns = root.querySelectorAll('[data-del-alloc]');
+        for (var dIdx = 0; dIdx < delBtns.length; dIdx++) {
+          delBtns[dIdx].onclick = function () {
+            var id = this.getAttribute('data-del-alloc');
+            state.customAllocations = state.customAllocations.filter(function (x) { return x.id !== id; });
+            saveState(); render();
+          };
+        }
+        var saveBtn = root.querySelector('[data-save-alloc]');
+        if (saveBtn) {
+          saveBtn.onclick = function () {
+            var id = this.getAttribute('data-save-alloc');
+            var nm = document.getElementById('edit-alloc-name').value.trim();
+            var am = Math.max(0, Number(document.getElementById('edit-alloc-amt').value) || 0);
+            if (!nm) return;
+            for (var i = 0; i < state.customAllocations.length; i++) {
+              if (state.customAllocations[i].id === id) {
+                state.customAllocations[i].name = nm;
+                state.customAllocations[i].amount = am;
+              }
+            }
+            uiState.editingAllocId = null;
+            saveState(); render();
+          };
+          document.getElementById('cancel-alloc-edit').onclick = function () { uiState.editingAllocId = null; render(); };
+        }
+      }
+
+      // ================== TRANG 2: CHI TIÊU HẰNG THÁNG ==================
+      function cashImpact(item) {
+        return item && item.status === 'Đã chi' && item.autoDeductCash ? item.amount : 0;
+      }
+
+      function renderMonthlyView(root) {
+        var monthKeys = Object.keys(state.months).sort(function (a, b) { return b.localeCompare(a); });
+        var ledger = state.months[state.activeMonthKey] || { monthKey: state.activeMonthKey, plannedBudget: 0, recordedCash: state.cashOnHand, expenses: [] };
+        var m = computeMonthMetrics(ledger);
+        var isOver = m.remainingBudget < 0;
+
+        var editingItem = uiState.editingExpenseId
+          ? ledger.expenses.find(function (x) { return x.id === uiState.editingExpenseId; })
+          : null;
+
+        var filtered = ledger.expenses.filter(function (item) {
+          if (uiState.expFilterStatus !== 'Tất cả' && item.status !== uiState.expFilterStatus) return false;
+          if (uiState.expFilterCat !== 'Tất cả' && item.category !== uiState.expFilterCat) return false;
+          if (uiState.expSearch && item.purpose.toLowerCase().indexOf(uiState.expSearch.toLowerCase()) === -1) return false;
+          return true;
+        }).sort(function (a, b) { return b.date.localeCompare(a.date); });
+
+        var newMonthHtml = uiState.showNewMonth
+          ? '<form id="form-new-month" style="padding:10px 14px;border-bottom:1px solid var(--border-color);background:var(--accent-soft);display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end"><div><label class="field-label">Chọn tháng &amp; năm</label><input id="nm-key" type="month" class="input" value="' + esc(state.activeMonthKey) + '" required /></div><div><label class="field-label">Ngân sách dự kiến (₫)</label><input id="nm-budget" type="number" min="0" step="100000" class="input font-num text-right" value="10000000" required /></div><button type="submit" class="btn-primary">Mở tháng này</button><button type="button" id="nm-cancel" class="btn-secondary">Đóng</button></form>'
+          : '';
+
+        var budgetCardContent = uiState.editingBudget
+          ? '<form id="form-budget" style="display:flex;gap:6px;margin-top:6px"><input id="inp-budget" type="number" min="0" step="50000" class="input font-num text-right full-w" value="' + ledger.plannedBudget + '" /><button type="submit" class="btn-primary">Lưu</button></form>'
+          : '<div class="kpi-val font-num">' + formatVND(m.plannedBudget) + '</div>';
+
+        var rowsHtml = filtered.length === 0
+          ? '<div style="padding:28px;text-align:center;color:var(--text-muted);font-size:13.5px">Không có khoản chi nào phù hợp trong ' + esc(formatMonthLabel(state.activeMonthKey)) + '.</div>'
+          : '<div class="table-wrap"><table class="ledger-table"><thead><tr><th>Ngày</th><th>Mục đích</th><th>Danh mục</th><th>Trạng thái</th><th>Trừ tiền mặt</th><th class="text-right">Số tiền</th><th class="text-right">Thao tác</th></tr></thead><tbody>' +
+            filtered.map(function (item) {
+              var isEditRow = uiState.editingExpenseId === item.id;
+              return '<tr style="' + (isEditRow ? 'background:var(--accent-soft)' : '') + '">' +
+                '<td class="font-num muted" style="font-size:12px">' + formatDateVN(item.date) + '</td>' +
+                '<td style="font-weight:500">' + esc(item.purpose) + '</td>' +
+                '<td style="font-size:12.5px">' + esc(item.category) + '</td>' +
+                '<td><button class="link-btn ' + (item.status === 'Đã chi' ? 'pos' : 'warn') + '" style="font-weight:700;padding:0" data-toggle-exp="' + esc(item.id) + '">' + esc(item.status) + '</button></td>' +
+                '<td class="muted" style="font-size:12px">' + (item.status === 'Đã chi' ? (item.autoDeductCash ? 'Có trừ' : 'Không trừ') : 'Chưa chi') + '</td>' +
+                '<td class="text-right font-num" style="font-weight:700">' + formatVND(item.amount) + '</td>' +
+                '<td class="text-right"><button class="link-btn" data-edit-exp="' + esc(item.id) + '">Sửa</button> <button class="link-btn danger" data-del-exp="' + esc(item.id) + '">Xóa</button></td>' +
+              '</tr>';
+            }).join('') + '</tbody></table></div>';
+
+        root.innerHTML =
+          '<div class="sheet">' +
+            '<div class="sheet-header">' +
+              '<h1 style="font-size:18px;font-weight:700;margin:0">Chi tiêu hằng tháng — ' + esc(formatMonthLabel(state.activeMonthKey)) + '</h1>' +
+              '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+                '<select id="sel-active-month" class="input" style="font-size:12.5px;font-weight:600;padding:4px 10px">' +
+                  monthKeys.map(function (k) { return '<option value="' + esc(k) + '" ' + (k === state.activeMonthKey ? 'selected' : '') + '>' + esc(formatMonthLabel(k)) + '</option>'; }).join('') +
+                '</select>' +
+                '<button id="btn-show-nm" class="btn-secondary" style="font-size:12px;padding:5px 10px">Tạo tháng mới</button>' +
+              '</div>' +
+            '</div>' +
+            newMonthHtml +
+            '<div class="sheet-kpis-4">' +
+              '<div class="sheet-kpi-cell"><div style="display:flex;justify-content:space-between;align-items:center"><span class="kpi-label">Ngân sách dự kiến tháng</span>' + (!uiState.editingBudget ? '<button id="btn-edit-budget" class="link-btn accent">Sửa</button>' : '') + '</div>' + budgetCardContent + '<div class="kpi-sub">' + esc(formatMonthLabel(state.activeMonthKey)) + '</div></div>' +
+              '<div class="sheet-kpi-cell"><div class="kpi-label">Tổng đã chi thực tế</div><div class="kpi-val font-num">' + formatVND(m.actualSpent) + '</div><div class="kpi-sub">' + ledger.expenses.filter(function (x) { return x.status === 'Đã chi'; }).length + ' khoản đã chi</div></div>' +
+              '<div class="sheet-kpi-cell"><div class="kpi-label">Khoản dự kiến chưa chi</div><div class="kpi-val font-num warn">' + formatVND(m.plannedPending) + '</div><div class="kpi-sub">' + ledger.expenses.filter(function (x) { return x.status === 'Dự kiến'; }).length + ' khoản chờ chi</div></div>' +
+              '<div class="sheet-kpi-cell" style="' + (isOver ? 'background:var(--danger-soft)' : '') + '"><div class="kpi-label" style="' + (isOver ? 'color:var(--danger)' : '') + '">Khoảng ngân sách còn lại</div><div class="kpi-val font-num ' + (isOver ? 'neg' : 'pos') + '">' + formatVND(m.remainingBudget) + '</div><div class="kpi-sub ' + (isOver ? 'neg' : 'pos') + '">' + (isOver ? 'Vượt ngân sách dự kiến' : 'Trừ thêm dự kiến: ' + formatVND(m.remainingAfterPlanned)) + '</div></div>' +
+            '</div>' +
+          '</div>' +
+          '<form id="form-expense" class="sheet" style="' + (editingItem ? 'border-color:var(--accent)' : '') + '">' +
+            '<div class="sheet-header" style="' + (editingItem ? 'background:var(--accent-soft);color:var(--accent-soft-text)' : '') + '"><span style="font-size:14px;font-weight:700">' + (editingItem ? 'Đang chỉnh sửa khoản chi' : 'Ghi nhận khoản chi mới') + '</span>' + (editingItem ? '<button type="button" id="btn-cancel-exp" class="btn-secondary" style="padding:3px 9px;font-size:12px">Hủy sửa</button>' : '') + '</div>' +
+            '<div style="padding:12px 14px">' +
+              '<div class="form-grid" style="margin-bottom:10px">' +
+                '<div class="fg-2"><label class="field-label">Ngày</label><input id="exp-date" type="date" class="input full-w" value="' + esc(editingItem ? editingItem.date : state.activeMonthKey + '-16') + '" required /></div>' +
+                '<div class="fg-4"><label class="field-label">Mục đích chi tiêu</label><input id="exp-purpose" class="input full-w" placeholder="Ví dụ: Đi chợ, Tiền điện..." value="' + esc(editingItem ? editingItem.purpose : '') + '" required /></div>' +
+                '<div class="fg-2"><label class="field-label">Số tiền (₫)</label><input id="exp-amt" type="number" min="1000" step="1000" class="input font-num text-right full-w" value="' + (editingItem ? editingItem.amount : '') + '" required /></div>' +
+                '<div class="fg-2"><label class="field-label">Danh mục</label><select id="exp-cat" class="input full-w">' + CATEGORIES.map(function (c) { return '<option value="' + esc(c) + '" ' + (editingItem && editingItem.category === c ? 'selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></div>' +
+                '<div class="fg-2"><label class="field-label">Trạng thái</label><select id="exp-status" class="input full-w"><option value="Đã chi" ' + (!editingItem || editingItem.status === 'Đã chi' ? 'selected' : '') + '>Đã chi</option><option value="Dự kiến" ' + (editingItem && editingItem.status === 'Dự kiến' ? 'selected' : '') + '>Dự kiến</option></select></div>' +
+              '</div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">' +
+                '<label style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;cursor:pointer"><input id="exp-deduct" type="checkbox" ' + (editingItem ? (editingItem.autoDeductCash ? 'checked' : '') : 'checked') + ' ' + (editingItem && editingItem.status === 'Dự kiến' ? 'disabled' : '') + ' /> Tự động trừ vào tiền mặt đang giữ (' + formatVND(state.cashOnHand) + ')</label>' +
+                '<button type="submit" class="btn-primary">' + (editingItem ? 'Cập nhật khoản chi' : 'Thêm khoản chi') + '</button>' +
+              '</div>' +
+            '</div>' +
+          '</form>' +
+          '<div class="sheet" style="margin-bottom:0">' +
+            '<div class="sheet-header">' +
+              '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
+                '<input id="exp-search" class="input" style="width:205px;font-size:12.5px;padding:4px 10px" placeholder="Tìm theo mục đích..." value="' + esc(uiState.expSearch) + '" />' +
+                '<select id="exp-filter-cat" class="input" style="font-size:12.5px;padding:4px 10px"><option value="Tất cả">Tất cả danh mục</option>' + CATEGORIES.map(function (c) { return '<option value="' + esc(c) + '" ' + (uiState.expFilterCat === c ? 'selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select>' +
+              '</div>' +
+              '<div class="segmented">' +
+                ['Tất cả', 'Đã chi', 'Dự kiến'].map(function (st) { return '<button type="button" class="seg-btn ' + (uiState.expFilterStatus === st ? 'active' : '') + '" data-exp-st="' + esc(st) + '">' + esc(st) + '</button>'; }).join('') +
+              '</div>' +
+            '</div>' +
+            rowsHtml +
+          '</div>';
+
+        document.getElementById('sel-active-month').onchange = function () {
+          state.activeMonthKey = this.value;
+          uiState.editingBudget = false;
+          uiState.editingExpenseId = null;
+          saveState(); render();
+        };
+        document.getElementById('btn-show-nm').onclick = function () { uiState.showNewMonth = !uiState.showNewMonth; render(); };
+        if (uiState.showNewMonth) {
+          document.getElementById('nm-cancel').onclick = function () { uiState.showNewMonth = false; render(); };
+          document.getElementById('form-new-month').onsubmit = function (e) {
+            e.preventDefault();
+            var mk = document.getElementById('nm-key').value;
+            var bd = Math.max(0, Number(document.getElementById('nm-budget').value) || 0);
+            if (!mk) return;
+            if (!state.months[mk]) state.months[mk] = { monthKey: mk, plannedBudget: bd, recordedCash: state.cashOnHand, expenses: [] };
+            else state.months[mk].plannedBudget = bd || state.months[mk].plannedBudget;
+            state.activeMonthKey = mk;
+            uiState.showNewMonth = false;
+            saveState(); render();
+          };
+        }
+        if (uiState.editingBudget) {
+          document.getElementById('form-budget').onsubmit = function (e) {
+            e.preventDefault();
+            var b = Math.max(0, Number(document.getElementById('inp-budget').value) || 0);
+            state.months[state.activeMonthKey].plannedBudget = b;
+            uiState.editingBudget = false;
+            saveState(); render();
+          };
+        } else {
+          document.getElementById('btn-edit-budget').onclick = function () { uiState.editingBudget = true; render(); };
+        }
+
+        var stSelect = document.getElementById('exp-status');
+        var deductCb = document.getElementById('exp-deduct');
+        stSelect.onchange = function () {
+          if (this.value === 'Dự kiến') { deductCb.checked = false; deductCb.disabled = true; }
+          else { deductCb.disabled = false; if (!uiState.editingExpenseId) deductCb.checked = true; }
+        };
+        if (editingItem) {
+          document.getElementById('btn-cancel-exp').onclick = function () { uiState.editingExpenseId = null; render(); };
+        }
+        document.getElementById('form-expense').onsubmit = function (e) {
+          e.preventDefault();
+          var dt = document.getElementById('exp-date').value;
+          var pp = document.getElementById('exp-purpose').value.trim();
+          var am = Math.max(0, Number(document.getElementById('exp-amt').value) || 0);
+          var ct = document.getElementById('exp-cat').value;
+          var st = stSelect.value;
+          var dd = st === 'Đã chi' ? deductCb.checked : false;
+          if (!pp || am <= 0) return;
+
+          var cur = state.months[state.activeMonthKey];
+          if (uiState.editingExpenseId) {
+            var oldItem = cur.expenses.find(function (x) { return x.id === uiState.editingExpenseId; });
+            var nextCash = Math.max(0, state.cashOnHand + cashImpact(oldItem) - cashImpact({ status: st, autoDeductCash: dd, amount: am }));
+            state.cashOnHand = nextCash;
+            cur.recordedCash = nextCash;
+            cur.expenses = cur.expenses.map(function (x) {
+              return x.id === uiState.editingExpenseId ? { id: x.id, date: dt, purpose: pp, amount: am, category: ct, status: st, autoDeductCash: dd } : x;
+            });
+            uiState.editingExpenseId = null;
+          } else {
+            var item = { id: genId('exp'), date: dt, purpose: pp, amount: am, category: ct, status: st, autoDeductCash: dd };
+            var nextC = Math.max(0, state.cashOnHand - cashImpact(item));
+            state.cashOnHand = nextC;
+            cur.recordedCash = nextC;
+            cur.expenses.unshift(item);
+          }
+          saveState(); render();
+        };
+
+        document.getElementById('exp-search').oninput = function () { uiState.expSearch = this.value; render(); };
+        document.getElementById('exp-filter-cat').onchange = function () { uiState.expFilterCat = this.value; render(); };
+        var stBtns = root.querySelectorAll('[data-exp-st]');
+        for (var i = 0; i < stBtns.length; i++) {
+          stBtns[i].onclick = function () { uiState.expFilterStatus = this.getAttribute('data-exp-st'); render(); };
+        }
+        var tBtns = root.querySelectorAll('[data-toggle-exp]');
+        for (var t = 0; t < tBtns.length; t++) {
+          tBtns[t].onclick = function () {
+            var id = this.getAttribute('data-toggle-exp');
+            var cur = state.months[state.activeMonthKey];
+            var it = cur.expenses.find(function (x) { return x.id === id; });
+            if (!it) return;
+            var nxtSt = it.status === 'Đã chi' ? 'Dự kiến' : 'Đã chi';
+            var nxtDd = nxtSt === 'Đã chi';
+            var nc = Math.max(0, state.cashOnHand + cashImpact(it) - cashImpact({ status: nxtSt, autoDeductCash: nxtDd, amount: it.amount }));
+            state.cashOnHand = nc;
+            cur.recordedCash = nc;
+            it.status = nxtSt; it.autoDeductCash = nxtDd;
+            saveState(); render();
+          };
+        }
+        var eBtns = root.querySelectorAll('[data-edit-exp]');
+        for (var eb = 0; eb < eBtns.length; eb++) {
+          eBtns[eb].onclick = function () { uiState.editingExpenseId = this.getAttribute('data-edit-exp'); render(); };
+        }
+        var dBtns = root.querySelectorAll('[data-del-exp]');
+        for (var db = 0; db < dBtns.length; db++) {
+          dBtns[db].onclick = function () {
+            var id = this.getAttribute('data-del-exp');
+            var cur = state.months[state.activeMonthKey];
+            var it = cur.expenses.find(function (x) { return x.id === id; });
+            if (it) {
+              state.cashOnHand = Math.max(0, state.cashOnHand + cashImpact(it));
+              cur.recordedCash = state.cashOnHand;
+            }
+            cur.expenses = cur.expenses.filter(function (x) { return x.id !== id; });
+            if (uiState.editingExpenseId === id) uiState.editingExpenseId = null;
+            saveState(); render();
+          };
+        }
+      }
+
+      // ================== TRANG 3: LỊCH SỬ THEO DÕI THÁNG ==================
+      function buildChartSvg(rows, selectedMonth) {
+        if (!rows.length) return '<div style="padding:36px;text-align:center;color:var(--text-muted)">Chưa có dữ liệu tháng để vẽ biểu đồ.</div>';
+        var W = 620, H = 300, pL = 66, pR = 18, pT = 48, pB = 44;
+        var cW = W - pL - pR, cH = H - pT - pB;
+        var maxV = Math.max(1000000, Math.max.apply(null, rows.map(function (r) { return Math.max(r.plannedBudget, r.actualSpent); })));
+        var stepU = maxV >= 10000000 ? 2000000 : maxV >= 3000000 ? 1000000 : 500000;
+        var yMax = Math.ceil(maxV / stepU) * stepU;
+        var grpW = cW / rows.length;
+        var bW = Math.min(30, Math.max(13, grpW * 0.25));
+        var gap = 5;
+        function gY(v) { return pT + cH - (v / yMax) * cH; }
+        function axFmt(v) {
+          if (v === 0) return '0';
+          if (v >= 1000000) { var m = v / 1000000; return (Number.isInteger(m) ? m : m.toFixed(1).replace('.', ',')) + ' tr'; }
+          return Math.round(v / 1000) + 'k';
+        }
+        function valueFmt(v) {
+          if (v >= 1000000) return (v / 1000000).toFixed(1).replace('.', ',') + 'tr';
+          return Math.round(v / 1000) + 'k';
+        }
+        var grid = [0, 0.25, 0.5, 0.75, 1].map(function (r) {
+          var t = Math.round(yMax * r), y = gY(t);
+          return '<line x1="' + pL + '" y1="' + y + '" x2="' + (W - pR) + '" y2="' + y + '" stroke="var(--border-color)" stroke-width="1" ' + (t === 0 ? '' : 'stroke-dasharray="3 5"') + ' />' +
+            '<text x="' + (pL - 10) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="var(--text-muted)" class="font-num">' + axFmt(t) + '</text>';
+        }).join('');
+        var bars = rows.map(function (r, i) {
+          var cx = pL + grpW * i + grpW / 2;
+          var bx = cx - bW - gap / 2, ax = cx + gap / 2;
+          var by = gY(r.plannedBudget), bh = Math.max(2, pT + cH - by);
+          var ay = gY(r.actualSpent), ah = Math.max(2, pT + cH - ay);
+          var over = r.actualSpent > r.plannedBudget && r.plannedBudget > 0;
+          var selected = r.monthKey === selectedMonth;
+          var labelY1 = Math.max(15, by - 7), labelY2 = Math.max(15, ay - 7);
+          return '<g class="chart-col' + (selected ? ' is-selected' : '') + '" data-chart-month="' + esc(r.monthKey) + '" style="cursor:pointer">' +
+            (selected ? '<rect x="' + (pL + grpW * i + 4) + '" y="5" width="' + Math.max(0, grpW - 8) + '" height="' + (H - 12) + '" rx="11" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" />' : '<rect x="' + (pL + grpW * i + 4) + '" y="5" width="' + Math.max(0, grpW - 8) + '" height="' + (H - 12) + '" rx="11" fill="transparent" stroke="transparent" />') +
+            '<rect x="' + bx + '" y="' + by + '" width="' + bW + '" height="' + bh + '" rx="5" fill="#A7B0C0"><title>' + esc(formatMonthLabel(r.monthKey)) + ' · Dự kiến: ' + formatVND(r.plannedBudget) + '</title></rect>' +
+            '<rect x="' + ax + '" y="' + ay + '" width="' + bW + '" height="' + ah + '" rx="5" fill="' + (over ? 'var(--danger)' : 'var(--accent)') + '"><title>' + esc(formatMonthLabel(r.monthKey)) + ' · Thực chi: ' + formatVND(r.actualSpent) + '</title></rect>' +
+            '<text x="' + (bx + bW / 2) + '" y="' + labelY1 + '" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-secondary)" class="font-num">' + valueFmt(r.plannedBudget) + '</text>' +
+            '<text x="' + (ax + bW / 2) + '" y="' + labelY2 + '" text-anchor="middle" font-size="10" font-weight="700" fill="' + (over ? 'var(--danger)' : 'var(--accent)') + '" class="font-num">' + valueFmt(r.actualSpent) + '</text>' +
+            '<text x="' + cx + '" y="' + (H - 17) + '" text-anchor="middle" font-size="11.5" font-weight="' + (selected ? '800' : '500') + '" fill="' + (selected ? 'var(--accent)' : 'var(--text-muted)') + '">' + esc(r.monthKey.slice(5) + '/' + r.monthKey.slice(0, 4)) + '</text>' +
+            (selected ? '<text x="' + cx + '" y="23" text-anchor="middle" font-size="9" font-weight="800" letter-spacing=".5" fill="var(--accent)">ĐANG CHỌN</text>' : '') +
+            '</g>';
+        }).join('');
+        return '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:11.5px;margin:0 0 10px;color:var(--text-secondary)">' +
+          '<span style="display:inline-flex;align-items:center;gap:6px"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#A7B0C0"></i> Dự kiến</span>' +
+          '<span style="display:inline-flex;align-items:center;gap:6px"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--accent)"></i> Thực chi</span>' +
+          '<span style="display:inline-flex;align-items:center;gap:6px"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--danger)"></i> Thực chi vượt ngân sách</span></div>' +
+          '<div style="overflow-x:auto;border-radius:12px;background:var(--surface-subtle,rgba(127,127,127,.035));padding:5px 3px 0"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Biểu đồ so sánh ngân sách dự kiến và thực chi theo tháng" style="display:block;width:100%;min-width:390px;height:auto">' + grid + bars + '</svg></div>' +
+          '<div style="margin-top:8px;font-size:10.5px;color:var(--text-muted)">Số tiền trên từng cột được rút gọn theo triệu (tr) hoặc nghìn (k). Chạm vào nhóm cột để xem chi tiết tháng.</div>';
+      }
+
+      function renderHistoryView(root) {
+        var keys = Object.keys(state.months).sort(function (a, b) { return a.localeCompare(b); });
+        var rows = keys.map(function (k) {
+          var l = state.months[k], m = computeMonthMetrics(l);
+          return {
+            monthKey: k, plannedBudget: m.plannedBudget, actualSpent: m.actualSpent,
+            plannedPending: m.plannedPending, diff: m.remainingBudget,
+            recordedCash: k === state.activeMonthKey ? state.cashOnHand : l.recordedCash,
+            expenses: l.expenses
+          };
+        });
+        if (!uiState.historySelectedMonth || !state.months[uiState.historySelectedMonth]) {
+          uiState.historySelectedMonth = state.activeMonthKey;
+        }
+        var detail = rows.find(function (r) { return r.monthKey === uiState.historySelectedMonth; }) || rows[rows.length - 1];
+
+        var tableRows = rows.slice().reverse().map(function (r) {
+          var over = r.diff < 0;
+          var isSel = detail && detail.monthKey === r.monthKey;
+          var isAct = r.monthKey === state.activeMonthKey;
+          var cashCell = uiState.historyEditingCashMonth === r.monthKey
+            ? '<input id="hist-cash-inp" type="number" min="0" step="50000" class="input font-num text-right" style="width:110px;font-size:12px" value="' + r.recordedCash + '" /> <button class="btn-primary" id="hist-cash-save" style="padding:3px 7px;font-size:11px">Lưu</button>'
+            : formatVND(r.recordedCash) + (!isAct ? ' <button class="link-btn" data-hist-edit-cash="' + esc(r.monthKey) + '">Sửa</button>' : '');
+          return '<tr data-sel-month="' + esc(r.monthKey) + '" style="cursor:pointer;' + (isSel ? 'background:var(--accent-soft)' : '') + '">' +
+            '<td style="font-weight:' + (isSel ? '700' : '600') + ';color:' + (isSel ? 'var(--accent-soft-text)' : 'var(--text-primary)') + '">' + esc(formatMonthLabel(r.monthKey)) + (isAct ? ' <span style="font-size:12px;font-weight:500;color:var(--accent)">· Hiện tại</span>' : '') + (isSel ? ' <span style="font-size:11px;font-weight:700;color:var(--accent-soft-text)">[Đang chọn]</span>' : '') + '</td>' +
+            '<td class="text-right font-num">' + formatVND(r.plannedBudget) + '</td>' +
+            '<td class="text-right font-num" style="font-weight:700">' + formatVND(r.actualSpent) + '</td>' +
+            '<td class="text-right font-num warn">' + formatVND(r.plannedPending) + '</td>' +
+            '<td class="text-right font-num ' + (over ? 'neg' : 'pos') + '" style="font-weight:700">' + formatVND(r.diff, true) + ' <span style="font-size:11.5px;font-weight:400">(' + (over ? 'Vượt mức' : 'Trong hạn mức') + ')</span></td>' +
+            '<td class="text-right font-num">' + cashCell + '</td>' +
+            '<td class="text-right"><button class="' + (isSel ? 'btn-primary' : 'btn-secondary') + '" style="padding:4px 10px;font-size:12px" data-sel-month="' + esc(r.monthKey) + '">' + (isSel ? 'Đang xem (' : 'Xem (') + r.expenses.length + ')</button></td>' +
+          '</tr>';
+        }).join('');
+
+        var detailHtml = '';
+        if (detail) {
+          var dRows = detail.expenses.length === 0
+            ? '<div style="padding:24px;text-align:center;color:var(--text-muted);font-size:13px">Tháng này chưa có khoản chi nào.</div>'
+            : '<div class="table-wrap"><table class="ledger-table"><thead><tr><th>Ngày</th><th>Mục đích</th><th>Danh mục</th><th>Trạng thái</th><th class="text-right">Số tiền</th></tr></thead><tbody>' +
+              detail.expenses.slice().sort(function (a, b) { return b.date.localeCompare(a.date); }).map(function (ex) {
+                return '<tr><td class="font-num muted" style="font-size:12px">' + formatDateVN(ex.date) + '</td><td style="font-weight:500">' + esc(ex.purpose) + '</td><td style="font-size:12px">' + esc(ex.category) + '</td><td style="font-size:12px;font-weight:700" class="' + (ex.status === 'Đã chi' ? 'pos' : 'warn') + '">' + esc(ex.status) + '</td><td class="text-right font-num" style="font-weight:700">' + formatVND(ex.amount) + '</td></tr>';
+              }).join('') + '</tbody></table></div>';
+          detailHtml = '<div class="sheet col-7" style="margin-bottom:0"><div class="sheet-header"><div><div style="font-size:14px;font-weight:700">Chi tiết khoản chi — ' + esc(formatMonthLabel(detail.monthKey)) + '</div><div style="font-size:12px;color:var(--text-muted)">' + detail.expenses.length + ' khoản · Thực chi <strong class="font-num">' + formatVND(detail.actualSpent) + '</strong> / Dự kiến <strong class="font-num">' + formatVND(detail.plannedBudget) + '</strong></div></div><button id="btn-jump-monthly" class="btn-primary" style="font-size:12px;padding:4px 10px">Mở sửa tháng này</button></div>' + dRows + '</div>';
+        }
+
+        root.innerHTML =
+          '<div class="sheet"><div class="sheet-header"><h1 style="font-size:18px;font-weight:700;margin:0">Lịch sử theo dõi tháng</h1><span class="muted" style="font-size:12px">Bấm vào dòng tháng hoặc cột biểu đồ để xem chi tiết bên dưới</span></div><div class="table-wrap"><table class="ledger-table"><thead><tr><th>Tháng</th><th class="text-right">Ngân sách dự kiến</th><th class="text-right">Thực chi</th><th class="text-right">Dự kiến chưa chi</th><th class="text-right">Chênh lệch ngân sách</th><th class="text-right">Tiền mặt ghi nhận</th><th class="text-right">Chi tiết</th></tr></thead><tbody>' + tableRows + '</tbody></table></div></div>' +
+          '<div class="split-12" style="gap:14px">' +
+            '<div class="sheet col-5" style="margin-bottom:0"><div class="sheet-header"><div style="font-size:14px;font-weight:700">Biểu đồ Dự kiến &amp; Thực chi</div></div><div style="padding:12px 14px">' + buildChartSvg(rows, uiState.historySelectedMonth) + '</div></div>' +
+            detailHtml +
+          '</div>';
+
+        var selEls = root.querySelectorAll('[data-sel-month], [data-chart-month]');
+        for (var s = 0; s < selEls.length; s++) {
+          selEls[s].onclick = function (e) {
+            if (e.target.closest('[data-hist-edit-cash]') || e.target.closest('#hist-cash-inp') || e.target.closest('#hist-cash-save')) return;
+            uiState.historySelectedMonth = this.getAttribute('data-sel-month') || this.getAttribute('data-chart-month');
+            render();
+          };
+        }
+        var ecBtns = root.querySelectorAll('[data-hist-edit-cash]');
+        for (var c = 0; c < ecBtns.length; c++) {
+          ecBtns[c].onclick = function (e) {
+            e.stopPropagation();
+            uiState.historyEditingCashMonth = this.getAttribute('data-hist-edit-cash');
+            render();
+          };
+        }
+        if (uiState.historyEditingCashMonth) {
+          document.getElementById('hist-cash-save').onclick = function (e) {
+            e.stopPropagation();
+            var v = Math.max(0, Number(document.getElementById('hist-cash-inp').value) || 0);
+            state.months[uiState.historyEditingCashMonth].recordedCash = v;
+            uiState.historyEditingCashMonth = null;
+            saveState(); render();
+          };
+        }
+        var jBtn = document.getElementById('btn-jump-monthly');
+        if (jBtn && detail) {
+          jBtn.onclick = function () { state.activeMonthKey = detail.monthKey; uiState.activeTab = 'monthly'; saveState(); render(); };
+        }
+      }
+
+      // ================== TRANG 4: TIỀN GIỮ HỘ ==================
+      function renderHeldView(root) {
+        var held = computeHeldSummary();
+        var editingTx = uiState.editingHeldId ? state.heldTransactions.find(function (t) { return t.id === uiState.editingHeldId; }) : null;
+        var filtered = state.heldTransactions.filter(function (t) {
+          if (uiState.heldFilterType !== 'Tất cả' && t.type !== uiState.heldFilterType) return false;
+          if (uiState.heldSearch) {
+            var q = uiState.heldSearch.toLowerCase();
+            if (t.purpose.toLowerCase().indexOf(q) === -1 && t.person.toLowerCase().indexOf(q) === -1 && t.note.toLowerCase().indexOf(q) === -1) return false;
+          }
+          return true;
+        }).sort(function (a, b) { var d = b.date.localeCompare(a.date); return d !== 0 ? d : b.createdAt - a.createdAt; });
+
+        var warnHtml = held.isOverdrawn
+          ? '<div class="banner-alert"><strong>Cảnh báo:</strong> Tổng số tiền rút ra đang vượt quá tổng số tiền gửi vào là ' + formatVND(Math.abs(held.balance)) + '. Hãy kiểm tra lại các đợt biến động.</div>'
+          : '';
+
+        var latestHtml = held.latest
+          ? '<div style="margin-top:8px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:14px;font-weight:600">' + esc(held.latest.type) + (held.latest.person ? ' · ' + esc(held.latest.person) : '') + '</span><span class="font-num ' + (held.latest.type === 'Gửi vào' ? 'pos' : 'warn') + '" style="font-size:16px;font-weight:700">' + (held.latest.type === 'Gửi vào' ? '+' : '-') + formatVND(held.latest.amount) + '</span></div><div style="font-size:12.5px;margin-top:3px">Mục đích: ' + esc(held.latest.purpose) + '</div>' + (held.latest.note ? '<div class="muted" style="font-size:12px;margin-top:2px">' + esc(held.latest.note) + '</div>' : '') + '</div>'
+          : '<div class="muted" style="font-size:12.5px;margin-top:8px">Chưa có biến động nào.</div>';
+
+        var rowsHtml = filtered.length === 0
+          ? '<div style="padding:28px;text-align:center;color:var(--text-muted);font-size:13.5px">Chưa có giao dịch tiền giữ hộ nào phù hợp.</div>'
+          : '<div class="table-wrap"><table class="ledger-table"><thead><tr><th>Ngày</th><th>Hình thức</th><th>Người liên quan</th><th>Mục đích &amp; Ghi chú</th><th class="text-right">Số tiền</th><th class="text-right">Thao tác</th></tr></thead><tbody>' +
+            filtered.map(function (tx) {
+              var isEditRow = uiState.editingHeldId === tx.id;
+              return '<tr style="' + (isEditRow ? 'background:var(--accent-soft)' : '') + '">' +
+                '<td class="font-num muted" style="font-size:12px">' + formatDateVN(tx.date) + '</td>' +
+                '<td style="font-size:12.5px;font-weight:700" class="' + (tx.type === 'Gửi vào' ? 'pos' : 'warn') + '">' + esc(tx.type) + '</td>' +
+                '<td>' + (tx.person ? esc(tx.person) : '<span class="muted">Không ghi tên</span>') + '</td>' +
+                '<td><div style="font-weight:500">' + esc(tx.purpose) + '</div>' + (tx.note ? '<div class="muted" style="font-size:12px">' + esc(tx.note) + '</div>' : '') + '</td>' +
+                '<td class="text-right font-num ' + (tx.type === 'Gửi vào' ? 'pos' : 'warn') + '" style="font-weight:700">' + (tx.type === 'Gửi vào' ? '+' : '-') + formatVND(tx.amount) + '</td>' +
+                '<td class="text-right"><button class="link-btn" data-edit-held="' + esc(tx.id) + '">Sửa</button> <button class="link-btn danger" data-del-held="' + esc(tx.id) + '">Xóa</button></td>' +
+              '</tr>';
+            }).join('') + '</tbody></table></div>';
+
+        root.innerHTML =
+          warnHtml +
+          '<div class="sheet">' +
+            '<div class="sheet-header"><h1 style="font-size:18px;font-weight:700;margin:0">Tiền giữ hộ</h1><span class="muted" style="font-size:12px">Tự động đồng bộ sang Tiền mặt &amp; Phân bổ</span></div>' +
+            '<div class="split-12" style="gap:0">' +
+              '<div class="col-7 held-kpi-layout" style="border-right:1px solid var(--border-color)">' +
+                '<div class="held-current"><div class="kpi-label">ĐANG GIỮ HỘ</div><div class="kpi-val font-num ' + (held.isOverdrawn ? 'neg' : '') + '" style="font-size:28px;' + (held.isOverdrawn ? '' : 'color:var(--accent)') + '">' + formatVND(held.balance) + '</div><div class="kpi-sub">Số dư thuộc về người khác</div></div>' +
+                '<div class="held-secondary"><div><div class="kpi-label">Đã gửi vào</div><div class="kpi-val font-num pos">' + formatVND(held.totalDeposit) + '</div></div>' +
+                '<div><div class="kpi-label">Đã rút ra</div><div class="kpi-val font-num warn">' + formatVND(held.totalWithdraw) + '</div></div></div>' +
+              '</div>' +
+              '<div class="col-5" style="padding:12px 14px;background:var(--accent-soft)">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;font-weight:700;color:var(--accent-soft-text)">Biến động gần nhất</span>' + (held.latest ? '<span class="font-num muted" style="font-size:12px">' + formatDateVN(held.latest.date) + '</span>' : '') + '</div>' +
+                latestHtml +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<form id="form-held" class="sheet" style="' + (editingTx ? 'border-color:var(--accent)' : '') + '">' +
+            '<div class="sheet-header" style="' + (editingTx ? 'background:var(--accent-soft);color:var(--accent-soft-text)' : '') + '"><span style="font-size:14px;font-weight:700">' + (editingTx ? 'Đang chỉnh sửa đợt tiền giữ hộ' : 'Ghi nhận đợt tiền giữ hộ mới') + '</span>' + (editingTx ? '<button type="button" id="btn-cancel-held" class="btn-secondary" style="padding:3px 9px;font-size:12px">Hủy sửa</button>' : '') + '</div>' +
+            '<div style="padding:12px 14px">' +
+              '<div class="form-grid" style="margin-bottom:10px">' +
+                '<div class="fg-2"><label class="field-label">Ngày</label><input id="held-date" type="date" class="input full-w" value="' + esc(editingTx ? editingTx.date : '2026-12-16') + '" required /></div>' +
+                '<div class="fg-3"><label class="field-label">Hình thức</label><div class="segmented full-w" style="display:grid;grid-template-columns:1fr 1fr"><button type="button" class="seg-btn" id="btn-held-in" style="' + (uiState.heldFormType === 'Gửi vào' ? 'background:var(--positive);color:#ffffff;font-weight:700' : '') + '">Gửi vào</button><button type="button" class="seg-btn" id="btn-held-out" style="' + (uiState.heldFormType === 'Rút ra' ? 'background:var(--warning);color:#ffffff;font-weight:700' : '') + '">Rút ra</button></div></div>' +
+                '<div class="fg-2"><label class="field-label">Người liên quan</label><input id="held-person" class="input full-w" placeholder="Tùy chọn" value="' + esc(editingTx ? editingTx.person : '') + '" /></div>' +
+                '<div class="fg-3"><label class="field-label">Mục đích</label><input id="held-purpose" class="input full-w" placeholder="Giữ hộ tiền..." value="' + esc(editingTx ? editingTx.purpose : '') + '" required /></div>' +
+                '<div class="fg-2"><label class="field-label">Số tiền (₫)</label><input id="held-amt" type="number" min="1000" step="1000" class="input font-num text-right full-w" value="' + (editingTx ? editingTx.amount : '') + '" required /></div>' +
+              '</div>' +
+              '<div class="form-grid" style="align-items:end">' +
+                '<div class="fg-9"><label class="field-label">Ghi chú chi tiết</label><input id="held-note" class="input full-w" placeholder="Thời hạn hoàn trả, ghi chú giao nhận..." value="' + esc(editingTx ? editingTx.note : '') + '" /></div>' +
+                '<div class="fg-3"><button type="submit" class="btn-primary full-w">' + (editingTx ? 'Cập nhật biến động' : 'Ghi nhận biến động') + '</button></div>' +
+              '</div>' +
+            '</div>' +
+          '</form>' +
+          '<div class="sheet" style="margin-bottom:0">' +
+            '<div class="sheet-header">' +
+              '<input id="held-search" class="input" style="flex:1;min-width:200px;max-width:300px;font-size:12.5px;padding:4px 10px" placeholder="Tìm người liên quan, mục đích..." value="' + esc(uiState.heldSearch) + '" />' +
+              '<div class="segmented">' + ['Tất cả', 'Gửi vào', 'Rút ra'].map(function (t) { return '<button type="button" class="seg-btn ' + (uiState.heldFilterType === t ? 'active' : '') + '" data-held-ft="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' +
+            '</div>' +
+            rowsHtml +
+          '</div>';
+
+        document.getElementById('btn-held-in').onclick = function () { uiState.heldFormType = 'Gửi vào'; render(); };
+        document.getElementById('btn-held-out').onclick = function () { uiState.heldFormType = 'Rút ra'; render(); };
+        if (editingTx) {
+          document.getElementById('btn-cancel-held').onclick = function () { uiState.editingHeldId = null; uiState.heldFormType = 'Gửi vào'; render(); };
+        }
+        document.getElementById('form-held').onsubmit = function (e) {
+          e.preventDefault();
+          var dt = document.getElementById('held-date').value;
+          var tp = uiState.heldFormType;
+          var ps = document.getElementById('held-person').value.trim();
+          var pp = document.getElementById('held-purpose').value.trim();
+          var am = Math.max(0, Number(document.getElementById('held-amt').value) || 0);
+          var nt = document.getElementById('held-note').value.trim();
+          if (!pp || am <= 0) return;
+
+          if (uiState.editingHeldId) {
+            state.heldTransactions = state.heldTransactions.map(function (t) {
+              return t.id === uiState.editingHeldId ? { id: t.id, date: dt, type: tp, person: ps, purpose: pp, amount: am, note: nt, createdAt: t.createdAt } : t;
+            });
+            uiState.editingHeldId = null;
+            uiState.heldFormType = 'Gửi vào';
+          } else {
+            state.heldTransactions.unshift({ id: genId('held'), date: dt, type: tp, person: ps, purpose: pp, amount: am, note: nt, createdAt: Date.now() });
+          }
+          saveState(); render();
+        };
+        document.getElementById('held-search').oninput = function () { uiState.heldSearch = this.value; render(); };
+        var ftBtns = root.querySelectorAll('[data-held-ft]');
+        for (var i = 0; i < ftBtns.length; i++) {
+          ftBtns[i].onclick = function () { uiState.heldFilterType = this.getAttribute('data-held-ft'); render(); };
+        }
+        var ehBtns = root.querySelectorAll('[data-edit-held]');
+        for (var j = 0; j < ehBtns.length; j++) {
+          ehBtns[j].onclick = function () {
+            var id = this.getAttribute('data-edit-held');
+            var found = state.heldTransactions.find(function (t) { return t.id === id; });
+            uiState.editingHeldId = id;
+            uiState.heldFormType = found ? found.type : 'Gửi vào';
+            render();
+          };
+        }
+        var dhBtns = root.querySelectorAll('[data-del-held]');
+        for (var k = 0; k < dhBtns.length; k++) {
+          dhBtns[k].onclick = function () {
+            var id = this.getAttribute('data-del-held');
+            state.heldTransactions = state.heldTransactions.filter(function (t) { return t.id !== id; });
+            if (uiState.editingHeldId === id) uiState.editingHeldId = null;
+            saveState(); render();
+          };
+        }
+      }
+
+      // ================== TRANG 5: Ý TƯỞNG CHI TIÊU ==================
+      function renderIdeasView(root) {
+        var held = computeHeldSummary();
+        var m = computeMonthMetrics(state.months[state.activeMonthKey]);
+        var availBefore = state.cashOnHand - held.balance - m.plannedPending;
+        var enabledList = state.spendingIdeas.filter(function (i) { return i.enabled; });
+        var enabledSum = enabledList.reduce(function (s, i) { return s + i.estimatedAmount; }, 0);
+        var allSum = state.spendingIdeas.reduce(function (s, i) { return s + i.estimatedAmount; }, 0);
+        var remaining = availBefore - enabledSum;
+
+        var editingIdea = uiState.editingIdeaId ? state.spendingIdeas.find(function (i) { return i.id === uiState.editingIdeaId; }) : null;
+        var filtered = state.spendingIdeas.filter(function (i) {
+          if (uiState.ideaFilterEnabled === 'Đang bật' && !i.enabled) return false;
+          if (uiState.ideaFilterEnabled === 'Đang tắt' && i.enabled) return false;
+          if (uiState.ideaFilterPriority !== 'Tất cả' && i.priority !== uiState.ideaFilterPriority) return false;
+          return true;
+        });
+
+        var rowsHtml = filtered.length === 0
+          ? '<div style="padding:28px;text-align:center;color:var(--text-muted);font-size:13.5px">Chưa có ý tưởng chi tiêu nào phù hợp.</div>'
+          : '<div class="table-wrap"><table class="ledger-table"><thead><tr><th>Tính vào kế hoạch</th><th>Tên ý tưởng</th><th>Ưu tiên</th><th class="text-right">Mức tiền dự kiến</th><th class="text-right">Thao tác</th></tr></thead><tbody>' +
+            filtered.map(function (idea) {
+              var pClass = idea.priority === 'Cao' ? 'neg' : (idea.priority === 'Trung bình' ? 'warn' : 'muted');
+              var isEditRow = uiState.editingIdeaId === idea.id;
+              return '<tr style="opacity:' + (idea.enabled || isEditRow ? '1' : '0.65') + ';' + (isEditRow ? 'background:var(--accent-soft)' : '') + '">' +
+                '<td><button class="toggle-switch ' + (idea.enabled ? 'pos' : 'muted') + '" data-toggle-idea="' + esc(idea.id) + '"><span class="switch-track ' + (idea.enabled ? 'on' : '') + '"><span class="switch-knob"></span></span><span>' + (idea.enabled ? 'Đang bật' : 'Đang tắt') + '</span></button></td>' +
+                '<td><div style="font-weight:500">' + esc(idea.title) + '</div>' + (idea.note ? '<div class="muted" style="font-size:12px">' + esc(idea.note) + '</div>' : '') + '</td>' +
+                '<td class="' + pClass + '" style="font-size:12px;font-weight:700">' + esc(idea.priority) + '</td>' +
+                '<td class="text-right font-num" style="font-weight:700">' + formatVND(idea.estimatedAmount) + '</td>' +
+                '<td class="text-right"><button class="btn-secondary" style="padding:3px 8px;font-size:11.5px;margin-right:4px" data-promote-idea="' + esc(idea.id) + '">Chốt dự chi</button><button class="link-btn" data-edit-idea="' + esc(idea.id) + '">Sửa</button> <button class="link-btn danger" data-del-idea="' + esc(idea.id) + '">Xóa</button></td>' +
+              '</tr>';
+            }).join('') + '</tbody></table></div>';
+
+        root.innerHTML =
+          '<div class="sheet">' +
+            '<div class="sheet-header"><h1 style="font-size:18px;font-weight:700;margin:0">Ý tưởng chi tiêu</h1><span class="muted" style="font-size:12px">Bật hoặc tắt từng ý tưởng để thử tác động lên tiền mặt khả dụng</span></div>' +
+            '<div class="sheet-kpis-3">' +
+              '<div class="sheet-kpi-cell"><div class="kpi-label">Tiền khả dụng (sau giữ hộ &amp; dự chi)</div><div class="kpi-val font-num">' + formatVND(availBefore) + '</div><div class="kpi-sub">Từ mục Tiền mặt &amp; Phân bổ</div></div>' +
+              '<div class="sheet-kpi-cell"><div class="kpi-label">Tổng ý tưởng đang bật (' + enabledList.length + '/' + state.spendingIdeas.length + ')</div><div class="kpi-val font-num warn">' + formatVND(enabledSum) + '</div><div class="kpi-sub">Nếu bật tất cả: ' + formatVND(allSum) + '</div></div>' +
+              '<div class="sheet-kpi-cell" style="' + (remaining < 0 ? 'background:var(--danger-soft)' : '') + '"><div class="kpi-label" style="' + (remaining < 0 ? 'color:var(--danger)' : '') + '">Số tiền còn lại sau các kế hoạch này</div><div class="kpi-val font-num ' + (remaining >= 0 ? 'pos' : 'neg') + '">' + formatVND(remaining) + '</div><div class="kpi-sub ' + (remaining >= 0 ? 'pos' : 'neg') + '">' + (remaining >= 0 ? 'Đủ khả năng thực hiện' : 'Vượt tiền mặt khả dụng') + '</div></div>' +
+            '</div>' +
+          '</div>' +
+          '<form id="form-idea" class="sheet" style="' + (editingIdea ? 'border-color:var(--accent)' : '') + '">' +
+            '<div class="sheet-header" style="' + (editingIdea ? 'background:var(--accent-soft);color:var(--accent-soft-text)' : '') + '"><span style="font-size:14px;font-weight:700">' + (editingIdea ? 'Đang chỉnh sửa ý tưởng chi tiêu' : 'Thêm ý tưởng chi tiêu mới') + '</span>' + (editingIdea ? '<button type="button" id="btn-cancel-idea" class="btn-secondary" style="padding:3px 9px;font-size:12px">Hủy sửa</button>' : '') + '</div>' +
+            '<div style="padding:12px 14px">' +
+              '<div class="form-grid" style="margin-bottom:10px">' +
+                '<div class="fg-5"><label class="field-label">Tên ý tưởng / món dự định chi</label><input id="idea-title" class="input full-w" placeholder="Ví dụ: Mua máy pha cà phê..." value="' + esc(editingIdea ? editingIdea.title : '') + '" required /></div>' +
+                '<div class="fg-3"><label class="field-label">Mức tiền dự kiến (₫)</label><input id="idea-amt" type="number" min="1000" step="50000" class="input font-num text-right full-w" value="' + (editingIdea ? editingIdea.estimatedAmount : '') + '" required /></div>' +
+                '<div class="fg-2"><label class="field-label">Mức ưu tiên</label><select id="idea-prio" class="input full-w"><option value="Cao" ' + (editingIdea && editingIdea.priority === 'Cao' ? 'selected' : '') + '>Cao</option><option value="Trung bình" ' + (!editingIdea || editingIdea.priority === 'Trung bình' ? 'selected' : '') + '>Trung bình</option><option value="Thấp" ' + (editingIdea && editingIdea.priority === 'Thấp' ? 'selected' : '') + '>Thấp</option></select></div>' +
+                '<div class="fg-2" style="display:flex;align-items:end;padding-bottom:6px"><label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer"><input id="idea-enabled" type="checkbox" ' + (!editingIdea || editingIdea.enabled ? 'checked' : '') + ' /> Bật tính toán</label></div>' +
+              '</div>' +
+              '<div class="form-grid" style="align-items:end">' +
+                '<div class="fg-9"><label class="field-label">Ghi chú cân nhắc</label><input id="idea-note" class="input full-w" placeholder="Lý do hoặc thời điểm phù hợp..." value="' + esc(editingIdea ? editingIdea.note : '') + '" /></div>' +
+                '<div class="fg-3"><button type="submit" class="btn-primary full-w">' + (editingIdea ? 'Cập nhật ý tưởng' : 'Thêm ý tưởng') + '</button></div>' +
+              '</div>' +
+            '</div>' +
+          '</form>' +
+          '<div class="sheet" style="margin-bottom:0">' +
+            '<div class="sheet-header">' +
+              '<div style="display:flex;align-items:center;gap:8px"><span class="muted" style="font-size:12px;font-weight:600">Ưu tiên:</span><select id="idea-filter-prio" class="input" style="font-size:12.5px;padding:4px 10px"><option value="Tất cả">Tất cả mức</option><option value="Cao" ' + (uiState.ideaFilterPriority === 'Cao' ? 'selected' : '') + '>Cao</option><option value="Trung bình" ' + (uiState.ideaFilterPriority === 'Trung bình' ? 'selected' : '') + '>Trung bình</option><option value="Thấp" ' + (uiState.ideaFilterPriority === 'Thấp' ? 'selected' : '') + '>Thấp</option></select></div>' +
+              '<div class="segmented">' + ['Tất cả', 'Đang bật', 'Đang tắt'].map(function (t) { return '<button type="button" class="seg-btn ' + (uiState.ideaFilterEnabled === t ? 'active' : '') + '" data-idea-fe="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' +
+            '</div>' +
+            rowsHtml +
+          '</div>';
+
+        if (editingIdea) {
+          document.getElementById('btn-cancel-idea').onclick = function () { uiState.editingIdeaId = null; render(); };
+        }
+        document.getElementById('form-idea').onsubmit = function (e) {
+          e.preventDefault();
+          var tt = document.getElementById('idea-title').value.trim();
+          var am = Math.max(0, Number(document.getElementById('idea-amt').value) || 0);
+          var pr = document.getElementById('idea-prio').value;
+          var en = document.getElementById('idea-enabled').checked;
+          var nt = document.getElementById('idea-note').value.trim();
+          if (!tt || am <= 0) return;
+          if (uiState.editingIdeaId) {
+            state.spendingIdeas = state.spendingIdeas.map(function (x) {
+              return x.id === uiState.editingIdeaId ? { id: x.id, title: tt, estimatedAmount: am, priority: pr, enabled: en, note: nt } : x;
+            });
+            uiState.editingIdeaId = null;
+          } else {
+            state.spendingIdeas.unshift({ id: genId('idea'), title: tt, estimatedAmount: am, priority: pr, enabled: en, note: nt });
+          }
+          saveState(); render();
+        };
+        document.getElementById('idea-filter-prio').onchange = function () { uiState.ideaFilterPriority = this.value; render(); };
+        var feBtns = root.querySelectorAll('[data-idea-fe]');
+        for (var i = 0; i < feBtns.length; i++) {
+          feBtns[i].onclick = function () { uiState.ideaFilterEnabled = this.getAttribute('data-idea-fe'); render(); };
+        }
+        var tgBtns = root.querySelectorAll('[data-toggle-idea]');
+        for (var j = 0; j < tgBtns.length; j++) {
+          tgBtns[j].onclick = function () {
+            var id = this.getAttribute('data-toggle-idea');
+            for (var x = 0; x < state.spendingIdeas.length; x++) {
+              if (state.spendingIdeas[x].id === id) state.spendingIdeas[x].enabled = !state.spendingIdeas[x].enabled;
+            }
+            saveState(); render();
+          };
+        }
+        var prBtns = root.querySelectorAll('[data-promote-idea]');
+        for (var k = 0; k < prBtns.length; k++) {
+          prBtns[k].onclick = function () {
+            var id = this.getAttribute('data-promote-idea');
+            var idea = state.spendingIdeas.find(function (x) { return x.id === id; });
+            var cur = state.months[state.activeMonthKey];
+            if (!idea || !cur) return;
+            cur.expenses.unshift({ id: genId('exp'), date: state.activeMonthKey + '-16', purpose: idea.title, amount: idea.estimatedAmount, category: 'Mua sắm', status: 'Dự kiến', autoDeductCash: false });
+            state.spendingIdeas = state.spendingIdeas.filter(function (x) { return x.id !== id; });
+            showToast('Đã chuyển "' + idea.title + '" sang khoản Dự kiến của ' + formatMonthLabel(state.activeMonthKey) + '.');
+            saveState(); render();
+          };
+        }
+        var eiBtns = root.querySelectorAll('[data-edit-idea]');
+        for (var e = 0; e < eiBtns.length; e++) {
+          eiBtns[e].onclick = function () { uiState.editingIdeaId = this.getAttribute('data-edit-idea'); render(); };
+        }
+        var diBtns = root.querySelectorAll('[data-del-idea]');
+        for (var d = 0; d < diBtns.length; d++) {
+          diBtns[d].onclick = function () {
+            var id = this.getAttribute('data-del-idea');
+            state.spendingIdeas = state.spendingIdeas.filter(function (x) { return x.id !== id; });
+            if (uiState.editingIdeaId === id) uiState.editingIdeaId = null;
+            saveState(); render();
+          };
+        }
+      }
+
+      function render() {
+        renderTopControls();
+        var root = document.getElementById('main-view');
+        if (uiState.activeTab === 'cash') renderCashView(root);
+        else if (uiState.activeTab === 'monthly') renderMonthlyView(root);
+        else if (uiState.activeTab === 'history') renderHistoryView(root);
+        else if (uiState.activeTab === 'held') renderHeldView(root);
+        else if (uiState.activeTab === 'ideas') renderIdeasView(root);
+      }
+
+      // Gắn sự kiện thanh trên cùng
+      document.getElementById('mode-select').onchange = function () {
+        state.mode = this.value;
+        saveState(); render();
+      };
+      document.getElementById('btn-cycle-mode').onclick = function () {
+        var curIdx = ALL_MODES.indexOf(state.mode);
+        state.mode = ALL_MODES[(curIdx + 1) % ALL_MODES.length];
+        saveState(); render();
+      };
+      document.getElementById('btn-toggle-vibe-fx').onclick = function () {
+        state.vibeEffectsEnabled = !state.vibeEffectsEnabled;
+        saveState(); render();
+      };
+      var navBtns = document.querySelectorAll('#nav-tabs .nav-btn');
+      for (var i = 0; i < navBtns.length; i++) {
+        navBtns[i].onclick = function () {
+          uiState.activeTab = this.getAttribute('data-tab');
+          render();
+        };
+      }
+      document.getElementById('btn-export-json').onclick = function () {
+        var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        var d = new Date();
+        a.href = url;
+        a.download = 'Loki_Money_SaoLuu_' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + '.json';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Đã xuất tệp sao lưu JSON.');
+      };
+      document.getElementById('btn-import-json').onclick = function () { document.getElementById('file-import-json').click(); };
+      document.getElementById('file-import-json').onchange = function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var parsed = JSON.parse(String(reader.result));
+            if (!parsed || !parsed.months) { showToast('Tệp JSON không hợp lệ.'); return; }
+            delete parsed.soundEnabled;
+            state = Object.assign(createEmptyState(), parsed);
+            saveState(); render();
+            showToast('Đã khôi phục dữ liệu từ tệp JSON.');
+          } catch (err) {
+            showToast('Không thể đọc tệp JSON.');
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+        e.target.value = '';
+      };
+
+      saveState();
+      render();
+    })();
+  </script>
+</body>
+</html>
